@@ -1,0 +1,15 @@
+// File renames across folders — Pair active in six or more distinct hourly buckets spanning twelve hours
+// Defender | DeviceFileEvents
+// Triage: Check hash reputation, path and writer process. Account for updates, backups and developer builds.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceFileEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where ActionType == "FileRenamed"
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(FolderPath)), Detail=tostring(InitiatingProcessFileName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hours=dcount(bin(Seen,1h)), First=min(Seen), Last=max(Seen), Hits=count() by Entity, Peer
+| where Hours >= 6 and Last - First >= 12h
+| order by Hours desc

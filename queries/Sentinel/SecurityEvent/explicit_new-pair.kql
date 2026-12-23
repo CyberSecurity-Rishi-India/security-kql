@@ -1,0 +1,18 @@
+// Explicit credential logon attempts — Repeated new pair for an entity with at least ten prior events
+// Sentinel | SecurityEvent
+// Triage: Check domain controller coverage and approved provisioning jobs. Correlate the subject and logon session with host telemetry.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = SecurityEvent
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where EventID == 4648
+| project Seen=TimeGenerated, Entity=tolower(tostring(SubjectUserName)), Peer=tolower(tostring(TargetUserName)), Detail=tostring(Computer)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), First=min(Seen), Last=max(Seen), Evidence=take_any(Detail) by Entity, Peer
+| where Hits >= 2
+| join kind=leftanti (Events | where Seen < Cut | distinct Entity, Peer) on Entity, Peer
+| join kind=inner (Events | where Seen < Cut | summarize History=count() by Entity | where History >= 10) on Entity
+| project Entity, Peer, Hits, History, First, Last, Evidence
+| order by Hits desc

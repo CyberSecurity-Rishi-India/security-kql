@@ -1,0 +1,21 @@
+// Password reset attempt then interactive logon — Ordered pair within 30 minutes
+// Sentinel | SecurityEvent
+// Triage: Verify domain, reset outcome and subject.
+let Base = SecurityEvent
+| where TimeGenerated between (ago(24h) .. now())
+| where (EventID == 4724) or (EventID == 4624 and LogonType in (2,10))
+| extend Link=tolower(tostring(TargetUserName))
+| where isnotempty(Link) and Link != "-"
+| project Link, Seen=TimeGenerated, IsFirst=(EventID == 4724), IsSecond=(EventID == 4624 and LogonType in (2,10)), Evidence=tostring(Computer);
+let Earlier = Base | where IsFirst | project Link, StartAt=Seen, BeforeDetail=Evidence
+| extend Slot=bin(StartAt,30m);
+Base
+| where IsSecond
+| project Link, EndAt=Seen, AfterDetail=Evidence
+| extend Slots=pack_array(bin(EndAt,30m), bin(EndAt,30m)-30m)
+| mv-expand Slot=Slots to typeof(datetime)
+| join kind=inner (Earlier) on Link, Slot
+| where EndAt > StartAt and EndAt <= StartAt + 30m
+| summarize arg_max(StartAt, BeforeDetail) by Link, EndAt, AfterDetail
+| extend Delay=EndAt-StartAt
+| order by EndAt desc

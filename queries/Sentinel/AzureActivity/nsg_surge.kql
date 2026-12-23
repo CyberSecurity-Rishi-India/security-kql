@@ -1,0 +1,16 @@
+// Network security rule writes — Daily volume at least triple the prior seven-day average
+// Sentinel | AzureActivity
+// Triage: Review activity status, caller claims and scope against the change ticket. Count lifecycle events separately if necessary.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AzureActivity
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where OperationNameValue =~ "Microsoft.Network/networkSecurityGroups/securityRules/write"
+| project Seen=TimeGenerated, Entity=tolower(tostring(Caller)), Peer=tolower(tostring(coalesce(_ResourceId,ResourceId))), Detail=tostring(CallerIpAddress)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Peers=dcountif(Peer,Seen >= Cut) by Entity
+| where Prior >= 14 and Recent >= 10
+| extend Ratio=round(7.0 * Recent / Prior,2)
+| where Ratio >= 3
+| order by Ratio desc

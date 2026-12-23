@@ -1,0 +1,21 @@
+// Successful legacy client authentication — Repeated pair with low variation in positive inter-event gaps
+// Sentinel | SigninLogs
+// Triage: Check NAT, corporate proxies and known travel. Confirm authentication details and device compliance.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = SigninLogs
+| where TimeGenerated >= Cut and TimeGenerated < Finish
+| where ResultType == "0" and ClientAppUsed in~ ("IMAP","POP","SMTP","Authenticated SMTP","Exchange ActiveSync")
+| project Seen=TimeGenerated, Entity=tolower(tostring(UserPrincipalName)), Peer=tolower(tostring(IPAddress)), Detail=tostring(ClientAppUsed)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| distinct Entity, Peer, Seen
+| sort by Entity asc, Peer asc, Seen asc
+| extend Gap=iff(Entity == prev(Entity) and Peer == prev(Peer),datetime_diff("second",Seen,prev(Seen)),long(null))
+| where Gap > 0
+| summarize Gaps=count(), MeanSeconds=avg(Gap), Deviation=stdev(Gap), Last=max(Seen) by Entity, Peer
+| where Gaps >= 6 and MeanSeconds between (30 .. 3600)
+| extend CV=round(Deviation / MeanSeconds,3)
+| where CV <= 0.15
+| order by CV asc

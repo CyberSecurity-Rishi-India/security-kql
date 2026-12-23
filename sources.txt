@@ -1,0 +1,60 @@
+#SigninLogs|Check NAT, corporate proxies and known travel. Confirm authentication details and device compliance.
+failed-signins|Failed sign-ins|ResultType != "0"|IPAddress|UserPrincipalName|ResultType
+risky-success|Successful medium or high risk sign-ins|ResultType == "0" and RiskLevelDuringSignIn in~ ("medium","high")|UserPrincipalName|IPAddress|AppDisplayName
+legacy-client|Successful legacy client authentication|ResultType == "0" and ClientAppUsed in~ ("IMAP","POP","SMTP","Authenticated SMTP","Exchange ActiveSync")|UserPrincipalName|IPAddress|ClientAppUsed
+ca-denied|Conditional Access failures|ConditionalAccessStatus =~ "failure"|IPAddress|UserPrincipalName|AppDisplayName
+unmanaged|Successful sign-ins explicitly marked unmanaged|ResultType == "0" and tostring(DeviceDetail.isManaged) =~ "false"|UserPrincipalName|AppDisplayName|IPAddress
+#AuditLogs|Verify approval and initiator type. Inspect every target in the audit record and compare changed properties.
+role-grant|Directory role assignments|OperationName has "role" and OperationName startswith "Add" and Result =~ "success"|@I|@T|OperationName
+consent|Application consent grants|OperationName =~ "Consent to application" and Result =~ "success"|@I|@T|CorrelationId
+credentials|Application credential changes|OperationName contains "credential" and Category =~ "ApplicationManagement"|@I|@T|OperationName
+policy|Conditional Access policy edits|OperationName contains "conditional access policy" and OperationName !startswith "Get"|@I|@T|OperationName
+guest|External invitations|OperationName startswith "Invite external user"|@I|@T|CorrelationId
+#SecurityEvent|Check domain controller coverage and approved provisioning jobs. Correlate the subject and logon session with host telemetry.
+windows-fail|Windows logon failures by host|EventID == 4625|Computer|TargetUserName|IpAddress
+rdp|Remote interactive logons|EventID == 4624 and LogonType == 10 and IpAddress != "-"|IpAddress|Computer|TargetUserName
+reset|Password reset attempts|EventID == 4724|SubjectUserName|TargetUserName|Computer
+membership|Security group member additions|EventID in (4728,4732,4756)|SubjectUserName|TargetUserName|MemberName
+explicit|Explicit credential logon attempts|EventID == 4648|SubjectUserName|TargetUserName|Computer
+#CommonSecurityLog|Confirm vendor action mapping and direction. Exclude approved scanners and check address translation.
+deny|Firewall denials|DeviceAction in~ ("deny","drop","block","blocked","denied")|SourceIP|DestinationIP|DestinationPort
+admin|Permitted remote management traffic|@A and DestinationPort in (22,3389,5985,5986)|SourceIP|DestinationIP|DestinationPort
+smb|Permitted SMB traffic|@A and DestinationPort == 445|SourceIP|DestinationIP|DeviceVendor
+resolver|Permitted DNS or DNS over TLS traffic|@A and DestinationPort in (53,853)|SourceIP|DestinationIP|DestinationPort
+transfer|Large permitted transfers with at least 100 MiB sent|@A and SentBytes >= 104857600|SourceIP|DestinationIP|SentBytes
+#OfficeActivity|Confirm application identity, site sensitivity and audit coverage. Compare with sanctioned migrations or retention jobs.
+download|Cloud file downloads|Operation == "FileDownloaded"|UserId|OfficeObjectId|ClientIP
+external|Anonymous links and invitations|Operation in ("AnonymousLinkCreated","SharingInvitationCreated")|UserId|OfficeObjectId|Operation
+mail-rule|Inbox rule modifications|Operation in ("New-InboxRule","Set-InboxRule","UpdateInboxRules")|UserId|OfficeObjectId|ClientIP
+purge|Mailbox deletion activity|Operation in ("HardDelete","SoftDelete")|UserId|MailboxOwnerUPN|Operation
+sync|Full sync downloads|Operation == "FileSyncDownloadedFull"|UserId|OfficeObjectId|ClientIP
+#AzureActivity|Review activity status, caller claims and scope against the change ticket. Count lifecycle events separately if necessary.
+rbac|Azure role assignment writes|OperationNameValue =~ "Microsoft.Authorization/roleAssignments/write"|Caller|coalesce(_ResourceId,ResourceId)|ActivityStatusValue
+nsg|Network security rule writes|OperationNameValue =~ "Microsoft.Network/networkSecurityGroups/securityRules/write"|Caller|coalesce(_ResourceId,ResourceId)|CallerIpAddress
+diagnostics|Diagnostic settings deletions|OperationNameValue =~ "Microsoft.Insights/diagnosticSettings/delete"|Caller|coalesce(_ResourceId,ResourceId)|ActivityStatusValue
+run-command|VM run command requests|OperationNameValue =~ "Microsoft.Compute/virtualMachines/runCommand/action"|Caller|coalesce(_ResourceId,ResourceId)|CallerIpAddress
+storage|Storage account key listing requests|OperationNameValue =~ "Microsoft.Storage/storageAccounts/listKeys/action"|Caller|coalesce(_ResourceId,ResourceId)|ActivityStatusValue
+#DeviceProcessEvents|Check the process tree, signature, prevalence and user session. Validate software deployment and administration jobs.
+office-child|Office spawning a shell|InitiatingProcessFileName in~ ("winword.exe","excel.exe","powerpnt.exe","outlook.exe") and FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","wscript.exe")|DeviceId|SHA1|DeviceName
+encoded|PowerShell encoded command markers|FileName in~ ("powershell.exe","pwsh.exe") and (ProcessCommandLine contains " -enc" or ProcessCommandLine contains " -e ")|DeviceId|InitiatingProcessSHA1|DeviceName
+tasks|Scheduled task creation via schtasks|FileName =~ "schtasks.exe" and ProcessCommandLine contains "/create"|AccountSid|DeviceId|DeviceName
+services|Service creation via service control|FileName =~ "sc.exe" and ProcessCommandLine has "create"|AccountSid|DeviceId|DeviceName
+temp|Execution from a Windows temporary directory|FolderPath contains @"\Temp\"|DeviceId|SHA1|DeviceName
+#DeviceNetworkEvents|Pivot to initiating process, certificate and DNS records. Check expected service destinations and proxy coverage.
+script-net|Script host connections|@N and InitiatingProcessFileName in~ ("powershell.exe","wscript.exe","cscript.exe","pwsh.exe")|DeviceId|RemoteIP|InitiatingProcessFileName
+public-rdp|RDP connections to public addresses|@N and RemotePort == 3389 and RemoteIPType =~ "Public"|DeviceId|RemoteIP|DeviceName
+office-net|Office public network connections|@N and InitiatingProcessFileName in~ ("winword.exe","excel.exe","powerpnt.exe") and RemoteIPType =~ "Public"|DeviceId|RemoteIP|RemoteUrl
+alt-web|Public alternate web ports|@N and RemotePort in (8000,8080,8443,8888) and RemoteIPType =~ "Public"|DeviceId|RemoteIP|InitiatingProcessFileName
+ssh|SSH port connections|@N and RemotePort == 22|DeviceId|RemoteIP|InitiatingProcessFileName
+#DeviceFileEvents|Check hash reputation, path and writer process. Account for updates, backups and developer builds.
+startup|Startup folder writes|@F and FolderPath contains @"\Start Menu\Programs\Startup"|DeviceId|FileName|InitiatingProcessFileName
+archives|New archive files|ActionType == "FileCreated" and (FileName endswith ".zip" or FileName endswith ".7z" or FileName endswith ".rar")|DeviceId|FileName|InitiatingProcessFileName
+rename|File renames across folders|ActionType == "FileRenamed"|DeviceId|FolderPath|InitiatingProcessFileName
+browser|Executable files written by browsers|@F and InitiatingProcessFileName in~ ("chrome.exe","msedge.exe","firefox.exe") and FileName endswith ".exe"|DeviceId|FileName|InitiatingProcessFileName
+delete|Document deletions|ActionType == "FileDeleted" and (FileName endswith ".docx" or FileName endswith ".xlsx" or FileName endswith ".pdf")|DeviceId|FileName|InitiatingProcessFileName
+#EmailEvents|Review headers, message trace, final delivery and user clicks. Check simulations and authorized bulk senders.
+phish|Phishing verdicts with initial delivery|ThreatTypes has "Phish" and DeliveryAction =~ "Delivered"|SenderFromAddress|RecipientEmailAddress|NetworkMessageId
+malware|Messages with malware verdicts|ThreatTypes has "Malware"|SenderFromDomain|RecipientEmailAddress|NetworkMessageId
+inbound-url|Inbound messages with multiple URLs|EmailDirection =~ "Inbound" and UrlCount >= 3|SenderFromDomain|RecipientEmailAddress|NetworkMessageId
+outbound|Outbound attachments|EmailDirection =~ "Outbound" and AttachmentCount > 0|SenderFromAddress|RecipientEmailAddress|NetworkMessageId
+mismatch|Inbound envelope and header domain mismatch|EmailDirection =~ "Inbound" and isnotempty(SenderMailFromDomain) and SenderMailFromDomain !~ SenderFromDomain|SenderFromDomain|RecipientEmailAddress|SenderMailFromDomain

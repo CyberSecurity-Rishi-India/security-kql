@@ -1,0 +1,16 @@
+// Phishing verdicts with initial delivery — Daily volume at least triple the prior seven-day average
+// Defender | EmailEvents
+// Triage: Review headers, message trace, final delivery and user clicks. Check simulations and authorized bulk senders.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = EmailEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where ThreatTypes has "Phish" and DeliveryAction =~ "Delivered"
+| project Seen=Timestamp, Entity=tolower(tostring(SenderFromAddress)), Peer=tolower(tostring(RecipientEmailAddress)), Detail=tostring(NetworkMessageId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Peers=dcountif(Peer,Seen >= Cut) by Entity
+| where Prior >= 14 and Recent >= 10
+| extend Ratio=round(7.0 * Recent / Prior,2)
+| where Ratio >= 3
+| order by Ratio desc

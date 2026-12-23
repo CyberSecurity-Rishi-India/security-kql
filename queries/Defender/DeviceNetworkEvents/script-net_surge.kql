@@ -1,0 +1,16 @@
+// Script host connections — Daily volume at least triple the prior seven-day average
+// Defender | DeviceNetworkEvents
+// Triage: Pivot to initiating process, certificate and DNS records. Check expected service destinations and proxy coverage.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceNetworkEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where ActionType == "ConnectionSuccess" and InitiatingProcessFileName in~ ("powershell.exe","wscript.exe","cscript.exe","pwsh.exe")
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(RemoteIP)), Detail=tostring(InitiatingProcessFileName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Peers=dcountif(Peer,Seen >= Cut) by Entity
+| where Prior >= 14 and Recent >= 10
+| extend Ratio=round(7.0 * Recent / Prior,2)
+| where Ratio >= 3
+| order by Ratio desc

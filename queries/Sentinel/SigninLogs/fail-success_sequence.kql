@@ -1,0 +1,21 @@
+// Failed then successful sign-in for the same account — Ordered pair within 30 minutes
+// Sentinel | SigninLogs
+// Triage: Compare IPs and MFA steps. An interrupted sign-in can generate both records.
+let Base = SigninLogs
+| where TimeGenerated between (ago(24h) .. now())
+| where (ResultType != "0") or (ResultType == "0")
+| extend Link=tolower(tostring(UserPrincipalName))
+| where isnotempty(Link) and Link != "-"
+| project Link, Seen=TimeGenerated, IsFirst=(ResultType != "0"), IsSecond=(ResultType == "0"), Evidence=tostring(IPAddress);
+let Earlier = Base | where IsFirst | project Link, StartAt=Seen, BeforeDetail=Evidence
+| extend Slot=bin(StartAt,30m);
+Base
+| where IsSecond
+| project Link, EndAt=Seen, AfterDetail=Evidence
+| extend Slots=pack_array(bin(EndAt,30m), bin(EndAt,30m)-30m)
+| mv-expand Slot=Slots to typeof(datetime)
+| join kind=inner (Earlier) on Link, Slot
+| where EndAt > StartAt and EndAt <= StartAt + 30m
+| summarize arg_max(StartAt, BeforeDetail) by Link, EndAt, AfterDetail
+| extend Delay=EndAt-StartAt
+| order by EndAt desc

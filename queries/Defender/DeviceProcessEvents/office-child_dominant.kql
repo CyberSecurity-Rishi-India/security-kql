@@ -1,0 +1,18 @@
+// Office spawning a shell — One peer accounts for at least 80 percent of a multi-peer entity's volume
+// Defender | DeviceProcessEvents
+// Triage: Check the process tree, signature, prevalence and user session. Validate software deployment and administration jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceProcessEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where InitiatingProcessFileName in~ ("winword.exe","excel.exe","powerpnt.exe","outlook.exe") and FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","wscript.exe")
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(SHA1)), Detail=tostring(DeviceName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), Last=max(Seen) by Entity, Peer
+| join kind=inner (Events | where Seen >= Cut | summarize Total=count(), Peers=dcount(Peer) by Entity | where Total >= 20 and Peers >= 2) on Entity
+| extend Percent=round(100.0 * Hits / Total,1)
+| where Percent >= 80
+| project Entity, Peer, Hits, Total, Percent, Last
+| order by Hits desc

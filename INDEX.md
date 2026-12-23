@@ -1,0 +1,544 @@
+# Hunt catalog
+
+Filter catalog.csv by table or use the links below.
+
+
+## AuditLogs
+
+- [Directory role assignments • fan-out](queries/Sentinel/AuditLogs/role-grant_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Directory role assignments • fan-in](queries/Sentinel/AuditLogs/role-grant_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Directory role assignments • new-pair](queries/Sentinel/AuditLogs/role-grant_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Directory role assignments • surge](queries/Sentinel/AuditLogs/role-grant_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Directory role assignments • rare-peer](queries/Sentinel/AuditLogs/role-grant_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Directory role assignments • recurrent](queries/Sentinel/AuditLogs/role-grant_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Directory role assignments • unusual-hour](queries/Sentinel/AuditLogs/role-grant_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Directory role assignments • dominant](queries/Sentinel/AuditLogs/role-grant_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Directory role assignments • regularity](queries/Sentinel/AuditLogs/role-grant_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Directory role assignments • hourly-peak](queries/Sentinel/AuditLogs/role-grant_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Application consent grants • fan-out](queries/Sentinel/AuditLogs/consent_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Application consent grants • fan-in](queries/Sentinel/AuditLogs/consent_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Application consent grants • new-pair](queries/Sentinel/AuditLogs/consent_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Application consent grants • surge](queries/Sentinel/AuditLogs/consent_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Application consent grants • rare-peer](queries/Sentinel/AuditLogs/consent_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Application consent grants • recurrent](queries/Sentinel/AuditLogs/consent_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Application consent grants • unusual-hour](queries/Sentinel/AuditLogs/consent_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Application consent grants • dominant](queries/Sentinel/AuditLogs/consent_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Application consent grants • regularity](queries/Sentinel/AuditLogs/consent_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Application consent grants • hourly-peak](queries/Sentinel/AuditLogs/consent_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Application credential changes • fan-out](queries/Sentinel/AuditLogs/credentials_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Application credential changes • fan-in](queries/Sentinel/AuditLogs/credentials_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Application credential changes • new-pair](queries/Sentinel/AuditLogs/credentials_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Application credential changes • surge](queries/Sentinel/AuditLogs/credentials_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Application credential changes • rare-peer](queries/Sentinel/AuditLogs/credentials_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Application credential changes • recurrent](queries/Sentinel/AuditLogs/credentials_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Application credential changes • unusual-hour](queries/Sentinel/AuditLogs/credentials_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Application credential changes • dominant](queries/Sentinel/AuditLogs/credentials_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Application credential changes • regularity](queries/Sentinel/AuditLogs/credentials_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Application credential changes • hourly-peak](queries/Sentinel/AuditLogs/credentials_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Conditional Access policy edits • fan-out](queries/Sentinel/AuditLogs/policy_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Conditional Access policy edits • fan-in](queries/Sentinel/AuditLogs/policy_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Conditional Access policy edits • new-pair](queries/Sentinel/AuditLogs/policy_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Conditional Access policy edits • surge](queries/Sentinel/AuditLogs/policy_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Conditional Access policy edits • rare-peer](queries/Sentinel/AuditLogs/policy_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Conditional Access policy edits • recurrent](queries/Sentinel/AuditLogs/policy_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Conditional Access policy edits • unusual-hour](queries/Sentinel/AuditLogs/policy_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Conditional Access policy edits • dominant](queries/Sentinel/AuditLogs/policy_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Conditional Access policy edits • regularity](queries/Sentinel/AuditLogs/policy_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Conditional Access policy edits • hourly-peak](queries/Sentinel/AuditLogs/policy_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [External invitations • fan-out](queries/Sentinel/AuditLogs/guest_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [External invitations • fan-in](queries/Sentinel/AuditLogs/guest_fan-in.kql) — At least four entities converge on one peer in an hour
+- [External invitations • new-pair](queries/Sentinel/AuditLogs/guest_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [External invitations • surge](queries/Sentinel/AuditLogs/guest_surge.kql) — Daily volume at least triple the prior seven-day average
+- [External invitations • rare-peer](queries/Sentinel/AuditLogs/guest_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [External invitations • recurrent](queries/Sentinel/AuditLogs/guest_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [External invitations • unusual-hour](queries/Sentinel/AuditLogs/guest_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [External invitations • dominant](queries/Sentinel/AuditLogs/guest_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [External invitations • regularity](queries/Sentinel/AuditLogs/guest_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [External invitations • hourly-peak](queries/Sentinel/AuditLogs/guest_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+
+## AzureActivity
+
+- [Azure role assignment writes • fan-out](queries/Sentinel/AzureActivity/rbac_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Azure role assignment writes • fan-in](queries/Sentinel/AzureActivity/rbac_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Azure role assignment writes • new-pair](queries/Sentinel/AzureActivity/rbac_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Azure role assignment writes • surge](queries/Sentinel/AzureActivity/rbac_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Azure role assignment writes • rare-peer](queries/Sentinel/AzureActivity/rbac_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Azure role assignment writes • recurrent](queries/Sentinel/AzureActivity/rbac_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Azure role assignment writes • unusual-hour](queries/Sentinel/AzureActivity/rbac_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Azure role assignment writes • dominant](queries/Sentinel/AzureActivity/rbac_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Azure role assignment writes • regularity](queries/Sentinel/AzureActivity/rbac_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Azure role assignment writes • hourly-peak](queries/Sentinel/AzureActivity/rbac_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Network security rule writes • fan-out](queries/Sentinel/AzureActivity/nsg_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Network security rule writes • fan-in](queries/Sentinel/AzureActivity/nsg_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Network security rule writes • new-pair](queries/Sentinel/AzureActivity/nsg_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Network security rule writes • surge](queries/Sentinel/AzureActivity/nsg_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Network security rule writes • rare-peer](queries/Sentinel/AzureActivity/nsg_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Network security rule writes • recurrent](queries/Sentinel/AzureActivity/nsg_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Network security rule writes • unusual-hour](queries/Sentinel/AzureActivity/nsg_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Network security rule writes • dominant](queries/Sentinel/AzureActivity/nsg_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Network security rule writes • regularity](queries/Sentinel/AzureActivity/nsg_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Network security rule writes • hourly-peak](queries/Sentinel/AzureActivity/nsg_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Diagnostic settings deletions • fan-out](queries/Sentinel/AzureActivity/diagnostics_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Diagnostic settings deletions • fan-in](queries/Sentinel/AzureActivity/diagnostics_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Diagnostic settings deletions • new-pair](queries/Sentinel/AzureActivity/diagnostics_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Diagnostic settings deletions • surge](queries/Sentinel/AzureActivity/diagnostics_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Diagnostic settings deletions • rare-peer](queries/Sentinel/AzureActivity/diagnostics_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Diagnostic settings deletions • recurrent](queries/Sentinel/AzureActivity/diagnostics_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Diagnostic settings deletions • unusual-hour](queries/Sentinel/AzureActivity/diagnostics_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Diagnostic settings deletions • dominant](queries/Sentinel/AzureActivity/diagnostics_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Diagnostic settings deletions • regularity](queries/Sentinel/AzureActivity/diagnostics_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Diagnostic settings deletions • hourly-peak](queries/Sentinel/AzureActivity/diagnostics_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [VM run command requests • fan-out](queries/Sentinel/AzureActivity/run-command_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [VM run command requests • fan-in](queries/Sentinel/AzureActivity/run-command_fan-in.kql) — At least four entities converge on one peer in an hour
+- [VM run command requests • new-pair](queries/Sentinel/AzureActivity/run-command_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [VM run command requests • surge](queries/Sentinel/AzureActivity/run-command_surge.kql) — Daily volume at least triple the prior seven-day average
+- [VM run command requests • rare-peer](queries/Sentinel/AzureActivity/run-command_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [VM run command requests • recurrent](queries/Sentinel/AzureActivity/run-command_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [VM run command requests • unusual-hour](queries/Sentinel/AzureActivity/run-command_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [VM run command requests • dominant](queries/Sentinel/AzureActivity/run-command_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [VM run command requests • regularity](queries/Sentinel/AzureActivity/run-command_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [VM run command requests • hourly-peak](queries/Sentinel/AzureActivity/run-command_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Storage account key listing requests • fan-out](queries/Sentinel/AzureActivity/storage_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Storage account key listing requests • fan-in](queries/Sentinel/AzureActivity/storage_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Storage account key listing requests • new-pair](queries/Sentinel/AzureActivity/storage_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Storage account key listing requests • surge](queries/Sentinel/AzureActivity/storage_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Storage account key listing requests • rare-peer](queries/Sentinel/AzureActivity/storage_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Storage account key listing requests • recurrent](queries/Sentinel/AzureActivity/storage_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Storage account key listing requests • unusual-hour](queries/Sentinel/AzureActivity/storage_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Storage account key listing requests • dominant](queries/Sentinel/AzureActivity/storage_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Storage account key listing requests • regularity](queries/Sentinel/AzureActivity/storage_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Storage account key listing requests • hourly-peak](queries/Sentinel/AzureActivity/storage_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+
+## CommonSecurityLog
+
+- [Firewall denials • fan-out](queries/Sentinel/CommonSecurityLog/deny_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Firewall denials • fan-in](queries/Sentinel/CommonSecurityLog/deny_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Firewall denials • new-pair](queries/Sentinel/CommonSecurityLog/deny_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Firewall denials • surge](queries/Sentinel/CommonSecurityLog/deny_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Firewall denials • rare-peer](queries/Sentinel/CommonSecurityLog/deny_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Firewall denials • recurrent](queries/Sentinel/CommonSecurityLog/deny_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Firewall denials • unusual-hour](queries/Sentinel/CommonSecurityLog/deny_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Firewall denials • dominant](queries/Sentinel/CommonSecurityLog/deny_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Firewall denials • regularity](queries/Sentinel/CommonSecurityLog/deny_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Firewall denials • hourly-peak](queries/Sentinel/CommonSecurityLog/deny_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Permitted remote management traffic • fan-out](queries/Sentinel/CommonSecurityLog/admin_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Permitted remote management traffic • fan-in](queries/Sentinel/CommonSecurityLog/admin_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Permitted remote management traffic • new-pair](queries/Sentinel/CommonSecurityLog/admin_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Permitted remote management traffic • surge](queries/Sentinel/CommonSecurityLog/admin_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Permitted remote management traffic • rare-peer](queries/Sentinel/CommonSecurityLog/admin_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Permitted remote management traffic • recurrent](queries/Sentinel/CommonSecurityLog/admin_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Permitted remote management traffic • unusual-hour](queries/Sentinel/CommonSecurityLog/admin_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Permitted remote management traffic • dominant](queries/Sentinel/CommonSecurityLog/admin_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Permitted remote management traffic • regularity](queries/Sentinel/CommonSecurityLog/admin_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Permitted remote management traffic • hourly-peak](queries/Sentinel/CommonSecurityLog/admin_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Permitted SMB traffic • fan-out](queries/Sentinel/CommonSecurityLog/smb_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Permitted SMB traffic • fan-in](queries/Sentinel/CommonSecurityLog/smb_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Permitted SMB traffic • new-pair](queries/Sentinel/CommonSecurityLog/smb_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Permitted SMB traffic • surge](queries/Sentinel/CommonSecurityLog/smb_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Permitted SMB traffic • rare-peer](queries/Sentinel/CommonSecurityLog/smb_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Permitted SMB traffic • recurrent](queries/Sentinel/CommonSecurityLog/smb_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Permitted SMB traffic • unusual-hour](queries/Sentinel/CommonSecurityLog/smb_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Permitted SMB traffic • dominant](queries/Sentinel/CommonSecurityLog/smb_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Permitted SMB traffic • regularity](queries/Sentinel/CommonSecurityLog/smb_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Permitted SMB traffic • hourly-peak](queries/Sentinel/CommonSecurityLog/smb_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Permitted DNS or DNS over TLS traffic • fan-out](queries/Sentinel/CommonSecurityLog/resolver_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Permitted DNS or DNS over TLS traffic • fan-in](queries/Sentinel/CommonSecurityLog/resolver_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Permitted DNS or DNS over TLS traffic • new-pair](queries/Sentinel/CommonSecurityLog/resolver_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Permitted DNS or DNS over TLS traffic • surge](queries/Sentinel/CommonSecurityLog/resolver_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Permitted DNS or DNS over TLS traffic • rare-peer](queries/Sentinel/CommonSecurityLog/resolver_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Permitted DNS or DNS over TLS traffic • recurrent](queries/Sentinel/CommonSecurityLog/resolver_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Permitted DNS or DNS over TLS traffic • unusual-hour](queries/Sentinel/CommonSecurityLog/resolver_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Permitted DNS or DNS over TLS traffic • dominant](queries/Sentinel/CommonSecurityLog/resolver_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Permitted DNS or DNS over TLS traffic • regularity](queries/Sentinel/CommonSecurityLog/resolver_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Permitted DNS or DNS over TLS traffic • hourly-peak](queries/Sentinel/CommonSecurityLog/resolver_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Large permitted transfers with at least 100 MiB sent • fan-out](queries/Sentinel/CommonSecurityLog/transfer_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Large permitted transfers with at least 100 MiB sent • fan-in](queries/Sentinel/CommonSecurityLog/transfer_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Large permitted transfers with at least 100 MiB sent • new-pair](queries/Sentinel/CommonSecurityLog/transfer_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Large permitted transfers with at least 100 MiB sent • surge](queries/Sentinel/CommonSecurityLog/transfer_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Large permitted transfers with at least 100 MiB sent • rare-peer](queries/Sentinel/CommonSecurityLog/transfer_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Large permitted transfers with at least 100 MiB sent • recurrent](queries/Sentinel/CommonSecurityLog/transfer_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Large permitted transfers with at least 100 MiB sent • unusual-hour](queries/Sentinel/CommonSecurityLog/transfer_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Large permitted transfers with at least 100 MiB sent • dominant](queries/Sentinel/CommonSecurityLog/transfer_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Large permitted transfers with at least 100 MiB sent • regularity](queries/Sentinel/CommonSecurityLog/transfer_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Large permitted transfers with at least 100 MiB sent • hourly-peak](queries/Sentinel/CommonSecurityLog/transfer_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Denied then allowed traffic on one address and port tuple • sequence](queries/Sentinel/CommonSecurityLog/deny-allow_sequence.kql) — Ordered pair within 30 minutes
+
+## DeviceFileEvents
+
+- [Startup folder writes • fan-out](queries/Defender/DeviceFileEvents/startup_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Startup folder writes • fan-in](queries/Defender/DeviceFileEvents/startup_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Startup folder writes • new-pair](queries/Defender/DeviceFileEvents/startup_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Startup folder writes • surge](queries/Defender/DeviceFileEvents/startup_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Startup folder writes • rare-peer](queries/Defender/DeviceFileEvents/startup_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Startup folder writes • recurrent](queries/Defender/DeviceFileEvents/startup_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Startup folder writes • unusual-hour](queries/Defender/DeviceFileEvents/startup_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Startup folder writes • dominant](queries/Defender/DeviceFileEvents/startup_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Startup folder writes • regularity](queries/Defender/DeviceFileEvents/startup_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Startup folder writes • hourly-peak](queries/Defender/DeviceFileEvents/startup_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [New archive files • fan-out](queries/Defender/DeviceFileEvents/archives_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [New archive files • fan-in](queries/Defender/DeviceFileEvents/archives_fan-in.kql) — At least four entities converge on one peer in an hour
+- [New archive files • new-pair](queries/Defender/DeviceFileEvents/archives_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [New archive files • surge](queries/Defender/DeviceFileEvents/archives_surge.kql) — Daily volume at least triple the prior seven-day average
+- [New archive files • rare-peer](queries/Defender/DeviceFileEvents/archives_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [New archive files • recurrent](queries/Defender/DeviceFileEvents/archives_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [New archive files • unusual-hour](queries/Defender/DeviceFileEvents/archives_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [New archive files • dominant](queries/Defender/DeviceFileEvents/archives_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [New archive files • regularity](queries/Defender/DeviceFileEvents/archives_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [New archive files • hourly-peak](queries/Defender/DeviceFileEvents/archives_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [File renames across folders • fan-out](queries/Defender/DeviceFileEvents/rename_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [File renames across folders • fan-in](queries/Defender/DeviceFileEvents/rename_fan-in.kql) — At least four entities converge on one peer in an hour
+- [File renames across folders • new-pair](queries/Defender/DeviceFileEvents/rename_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [File renames across folders • surge](queries/Defender/DeviceFileEvents/rename_surge.kql) — Daily volume at least triple the prior seven-day average
+- [File renames across folders • rare-peer](queries/Defender/DeviceFileEvents/rename_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [File renames across folders • recurrent](queries/Defender/DeviceFileEvents/rename_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [File renames across folders • unusual-hour](queries/Defender/DeviceFileEvents/rename_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [File renames across folders • dominant](queries/Defender/DeviceFileEvents/rename_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [File renames across folders • regularity](queries/Defender/DeviceFileEvents/rename_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [File renames across folders • hourly-peak](queries/Defender/DeviceFileEvents/rename_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Executable files written by browsers • fan-out](queries/Defender/DeviceFileEvents/browser_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Executable files written by browsers • fan-in](queries/Defender/DeviceFileEvents/browser_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Executable files written by browsers • new-pair](queries/Defender/DeviceFileEvents/browser_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Executable files written by browsers • surge](queries/Defender/DeviceFileEvents/browser_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Executable files written by browsers • rare-peer](queries/Defender/DeviceFileEvents/browser_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Executable files written by browsers • recurrent](queries/Defender/DeviceFileEvents/browser_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Executable files written by browsers • unusual-hour](queries/Defender/DeviceFileEvents/browser_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Executable files written by browsers • dominant](queries/Defender/DeviceFileEvents/browser_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Executable files written by browsers • regularity](queries/Defender/DeviceFileEvents/browser_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Executable files written by browsers • hourly-peak](queries/Defender/DeviceFileEvents/browser_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Document deletions • fan-out](queries/Defender/DeviceFileEvents/delete_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Document deletions • fan-in](queries/Defender/DeviceFileEvents/delete_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Document deletions • new-pair](queries/Defender/DeviceFileEvents/delete_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Document deletions • surge](queries/Defender/DeviceFileEvents/delete_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Document deletions • rare-peer](queries/Defender/DeviceFileEvents/delete_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Document deletions • recurrent](queries/Defender/DeviceFileEvents/delete_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Document deletions • unusual-hour](queries/Defender/DeviceFileEvents/delete_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Document deletions • dominant](queries/Defender/DeviceFileEvents/delete_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Document deletions • regularity](queries/Defender/DeviceFileEvents/delete_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Document deletions • hourly-peak](queries/Defender/DeviceFileEvents/delete_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Archive creation then document deletion on device • sequence](queries/Defender/DeviceFileEvents/archive-delete_sequence.kql) — Ordered pair within 30 minutes
+
+## DeviceNetworkEvents
+
+- [Script host connections • fan-out](queries/Defender/DeviceNetworkEvents/script-net_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Script host connections • fan-in](queries/Defender/DeviceNetworkEvents/script-net_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Script host connections • new-pair](queries/Defender/DeviceNetworkEvents/script-net_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Script host connections • surge](queries/Defender/DeviceNetworkEvents/script-net_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Script host connections • rare-peer](queries/Defender/DeviceNetworkEvents/script-net_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Script host connections • recurrent](queries/Defender/DeviceNetworkEvents/script-net_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Script host connections • unusual-hour](queries/Defender/DeviceNetworkEvents/script-net_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Script host connections • dominant](queries/Defender/DeviceNetworkEvents/script-net_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Script host connections • regularity](queries/Defender/DeviceNetworkEvents/script-net_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Script host connections • hourly-peak](queries/Defender/DeviceNetworkEvents/script-net_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [RDP connections to public addresses • fan-out](queries/Defender/DeviceNetworkEvents/public-rdp_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [RDP connections to public addresses • fan-in](queries/Defender/DeviceNetworkEvents/public-rdp_fan-in.kql) — At least four entities converge on one peer in an hour
+- [RDP connections to public addresses • new-pair](queries/Defender/DeviceNetworkEvents/public-rdp_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [RDP connections to public addresses • surge](queries/Defender/DeviceNetworkEvents/public-rdp_surge.kql) — Daily volume at least triple the prior seven-day average
+- [RDP connections to public addresses • rare-peer](queries/Defender/DeviceNetworkEvents/public-rdp_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [RDP connections to public addresses • recurrent](queries/Defender/DeviceNetworkEvents/public-rdp_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [RDP connections to public addresses • unusual-hour](queries/Defender/DeviceNetworkEvents/public-rdp_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [RDP connections to public addresses • dominant](queries/Defender/DeviceNetworkEvents/public-rdp_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [RDP connections to public addresses • regularity](queries/Defender/DeviceNetworkEvents/public-rdp_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [RDP connections to public addresses • hourly-peak](queries/Defender/DeviceNetworkEvents/public-rdp_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Office public network connections • fan-out](queries/Defender/DeviceNetworkEvents/office-net_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Office public network connections • fan-in](queries/Defender/DeviceNetworkEvents/office-net_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Office public network connections • new-pair](queries/Defender/DeviceNetworkEvents/office-net_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Office public network connections • surge](queries/Defender/DeviceNetworkEvents/office-net_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Office public network connections • rare-peer](queries/Defender/DeviceNetworkEvents/office-net_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Office public network connections • recurrent](queries/Defender/DeviceNetworkEvents/office-net_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Office public network connections • unusual-hour](queries/Defender/DeviceNetworkEvents/office-net_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Office public network connections • dominant](queries/Defender/DeviceNetworkEvents/office-net_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Office public network connections • regularity](queries/Defender/DeviceNetworkEvents/office-net_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Office public network connections • hourly-peak](queries/Defender/DeviceNetworkEvents/office-net_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Public alternate web ports • fan-out](queries/Defender/DeviceNetworkEvents/alt-web_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Public alternate web ports • fan-in](queries/Defender/DeviceNetworkEvents/alt-web_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Public alternate web ports • new-pair](queries/Defender/DeviceNetworkEvents/alt-web_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Public alternate web ports • surge](queries/Defender/DeviceNetworkEvents/alt-web_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Public alternate web ports • rare-peer](queries/Defender/DeviceNetworkEvents/alt-web_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Public alternate web ports • recurrent](queries/Defender/DeviceNetworkEvents/alt-web_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Public alternate web ports • unusual-hour](queries/Defender/DeviceNetworkEvents/alt-web_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Public alternate web ports • dominant](queries/Defender/DeviceNetworkEvents/alt-web_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Public alternate web ports • regularity](queries/Defender/DeviceNetworkEvents/alt-web_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Public alternate web ports • hourly-peak](queries/Defender/DeviceNetworkEvents/alt-web_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [SSH port connections • fan-out](queries/Defender/DeviceNetworkEvents/ssh_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [SSH port connections • fan-in](queries/Defender/DeviceNetworkEvents/ssh_fan-in.kql) — At least four entities converge on one peer in an hour
+- [SSH port connections • new-pair](queries/Defender/DeviceNetworkEvents/ssh_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [SSH port connections • surge](queries/Defender/DeviceNetworkEvents/ssh_surge.kql) — Daily volume at least triple the prior seven-day average
+- [SSH port connections • rare-peer](queries/Defender/DeviceNetworkEvents/ssh_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [SSH port connections • recurrent](queries/Defender/DeviceNetworkEvents/ssh_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [SSH port connections • unusual-hour](queries/Defender/DeviceNetworkEvents/ssh_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [SSH port connections • dominant](queries/Defender/DeviceNetworkEvents/ssh_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [SSH port connections • regularity](queries/Defender/DeviceNetworkEvents/ssh_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [SSH port connections • hourly-peak](queries/Defender/DeviceNetworkEvents/ssh_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+
+## DeviceProcessEvents
+
+- [Office spawning a shell • fan-out](queries/Defender/DeviceProcessEvents/office-child_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Office spawning a shell • fan-in](queries/Defender/DeviceProcessEvents/office-child_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Office spawning a shell • new-pair](queries/Defender/DeviceProcessEvents/office-child_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Office spawning a shell • surge](queries/Defender/DeviceProcessEvents/office-child_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Office spawning a shell • rare-peer](queries/Defender/DeviceProcessEvents/office-child_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Office spawning a shell • recurrent](queries/Defender/DeviceProcessEvents/office-child_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Office spawning a shell • unusual-hour](queries/Defender/DeviceProcessEvents/office-child_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Office spawning a shell • dominant](queries/Defender/DeviceProcessEvents/office-child_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Office spawning a shell • regularity](queries/Defender/DeviceProcessEvents/office-child_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Office spawning a shell • hourly-peak](queries/Defender/DeviceProcessEvents/office-child_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [PowerShell encoded command markers • fan-out](queries/Defender/DeviceProcessEvents/encoded_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [PowerShell encoded command markers • fan-in](queries/Defender/DeviceProcessEvents/encoded_fan-in.kql) — At least four entities converge on one peer in an hour
+- [PowerShell encoded command markers • new-pair](queries/Defender/DeviceProcessEvents/encoded_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [PowerShell encoded command markers • surge](queries/Defender/DeviceProcessEvents/encoded_surge.kql) — Daily volume at least triple the prior seven-day average
+- [PowerShell encoded command markers • rare-peer](queries/Defender/DeviceProcessEvents/encoded_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [PowerShell encoded command markers • recurrent](queries/Defender/DeviceProcessEvents/encoded_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [PowerShell encoded command markers • unusual-hour](queries/Defender/DeviceProcessEvents/encoded_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [PowerShell encoded command markers • dominant](queries/Defender/DeviceProcessEvents/encoded_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [PowerShell encoded command markers • regularity](queries/Defender/DeviceProcessEvents/encoded_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [PowerShell encoded command markers • hourly-peak](queries/Defender/DeviceProcessEvents/encoded_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Scheduled task creation via schtasks • fan-out](queries/Defender/DeviceProcessEvents/tasks_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Scheduled task creation via schtasks • fan-in](queries/Defender/DeviceProcessEvents/tasks_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Scheduled task creation via schtasks • new-pair](queries/Defender/DeviceProcessEvents/tasks_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Scheduled task creation via schtasks • surge](queries/Defender/DeviceProcessEvents/tasks_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Scheduled task creation via schtasks • rare-peer](queries/Defender/DeviceProcessEvents/tasks_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Scheduled task creation via schtasks • recurrent](queries/Defender/DeviceProcessEvents/tasks_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Scheduled task creation via schtasks • unusual-hour](queries/Defender/DeviceProcessEvents/tasks_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Scheduled task creation via schtasks • dominant](queries/Defender/DeviceProcessEvents/tasks_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Scheduled task creation via schtasks • regularity](queries/Defender/DeviceProcessEvents/tasks_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Scheduled task creation via schtasks • hourly-peak](queries/Defender/DeviceProcessEvents/tasks_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Service creation via service control • fan-out](queries/Defender/DeviceProcessEvents/services_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Service creation via service control • fan-in](queries/Defender/DeviceProcessEvents/services_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Service creation via service control • new-pair](queries/Defender/DeviceProcessEvents/services_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Service creation via service control • surge](queries/Defender/DeviceProcessEvents/services_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Service creation via service control • rare-peer](queries/Defender/DeviceProcessEvents/services_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Service creation via service control • recurrent](queries/Defender/DeviceProcessEvents/services_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Service creation via service control • unusual-hour](queries/Defender/DeviceProcessEvents/services_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Service creation via service control • dominant](queries/Defender/DeviceProcessEvents/services_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Service creation via service control • regularity](queries/Defender/DeviceProcessEvents/services_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Service creation via service control • hourly-peak](queries/Defender/DeviceProcessEvents/services_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Execution from a Windows temporary directory • fan-out](queries/Defender/DeviceProcessEvents/temp_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Execution from a Windows temporary directory • fan-in](queries/Defender/DeviceProcessEvents/temp_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Execution from a Windows temporary directory • new-pair](queries/Defender/DeviceProcessEvents/temp_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Execution from a Windows temporary directory • surge](queries/Defender/DeviceProcessEvents/temp_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Execution from a Windows temporary directory • rare-peer](queries/Defender/DeviceProcessEvents/temp_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Execution from a Windows temporary directory • recurrent](queries/Defender/DeviceProcessEvents/temp_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Execution from a Windows temporary directory • unusual-hour](queries/Defender/DeviceProcessEvents/temp_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Execution from a Windows temporary directory • dominant](queries/Defender/DeviceProcessEvents/temp_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Execution from a Windows temporary directory • regularity](queries/Defender/DeviceProcessEvents/temp_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Execution from a Windows temporary directory • hourly-peak](queries/Defender/DeviceProcessEvents/temp_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Office shell then task creation on device • sequence](queries/Defender/DeviceProcessEvents/shell-task_sequence.kql) — Ordered pair within 30 minutes
+
+## EmailEvents
+
+- [Phishing verdicts with initial delivery • fan-out](queries/Defender/EmailEvents/phish_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Phishing verdicts with initial delivery • fan-in](queries/Defender/EmailEvents/phish_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Phishing verdicts with initial delivery • new-pair](queries/Defender/EmailEvents/phish_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Phishing verdicts with initial delivery • surge](queries/Defender/EmailEvents/phish_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Phishing verdicts with initial delivery • rare-peer](queries/Defender/EmailEvents/phish_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Phishing verdicts with initial delivery • recurrent](queries/Defender/EmailEvents/phish_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Phishing verdicts with initial delivery • unusual-hour](queries/Defender/EmailEvents/phish_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Phishing verdicts with initial delivery • dominant](queries/Defender/EmailEvents/phish_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Phishing verdicts with initial delivery • regularity](queries/Defender/EmailEvents/phish_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Phishing verdicts with initial delivery • hourly-peak](queries/Defender/EmailEvents/phish_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Messages with malware verdicts • fan-out](queries/Defender/EmailEvents/malware_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Messages with malware verdicts • fan-in](queries/Defender/EmailEvents/malware_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Messages with malware verdicts • new-pair](queries/Defender/EmailEvents/malware_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Messages with malware verdicts • surge](queries/Defender/EmailEvents/malware_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Messages with malware verdicts • rare-peer](queries/Defender/EmailEvents/malware_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Messages with malware verdicts • recurrent](queries/Defender/EmailEvents/malware_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Messages with malware verdicts • unusual-hour](queries/Defender/EmailEvents/malware_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Messages with malware verdicts • dominant](queries/Defender/EmailEvents/malware_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Messages with malware verdicts • regularity](queries/Defender/EmailEvents/malware_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Messages with malware verdicts • hourly-peak](queries/Defender/EmailEvents/malware_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Inbound messages with multiple URLs • fan-out](queries/Defender/EmailEvents/inbound-url_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Inbound messages with multiple URLs • fan-in](queries/Defender/EmailEvents/inbound-url_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Inbound messages with multiple URLs • new-pair](queries/Defender/EmailEvents/inbound-url_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Inbound messages with multiple URLs • surge](queries/Defender/EmailEvents/inbound-url_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Inbound messages with multiple URLs • rare-peer](queries/Defender/EmailEvents/inbound-url_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Inbound messages with multiple URLs • recurrent](queries/Defender/EmailEvents/inbound-url_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Inbound messages with multiple URLs • unusual-hour](queries/Defender/EmailEvents/inbound-url_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Inbound messages with multiple URLs • dominant](queries/Defender/EmailEvents/inbound-url_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Inbound messages with multiple URLs • regularity](queries/Defender/EmailEvents/inbound-url_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Inbound messages with multiple URLs • hourly-peak](queries/Defender/EmailEvents/inbound-url_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Outbound attachments • fan-out](queries/Defender/EmailEvents/outbound_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Outbound attachments • fan-in](queries/Defender/EmailEvents/outbound_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Outbound attachments • new-pair](queries/Defender/EmailEvents/outbound_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Outbound attachments • surge](queries/Defender/EmailEvents/outbound_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Outbound attachments • rare-peer](queries/Defender/EmailEvents/outbound_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Outbound attachments • recurrent](queries/Defender/EmailEvents/outbound_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Outbound attachments • unusual-hour](queries/Defender/EmailEvents/outbound_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Outbound attachments • dominant](queries/Defender/EmailEvents/outbound_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Outbound attachments • regularity](queries/Defender/EmailEvents/outbound_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Outbound attachments • hourly-peak](queries/Defender/EmailEvents/outbound_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Inbound envelope and header domain mismatch • fan-out](queries/Defender/EmailEvents/mismatch_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Inbound envelope and header domain mismatch • fan-in](queries/Defender/EmailEvents/mismatch_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Inbound envelope and header domain mismatch • new-pair](queries/Defender/EmailEvents/mismatch_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Inbound envelope and header domain mismatch • surge](queries/Defender/EmailEvents/mismatch_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Inbound envelope and header domain mismatch • rare-peer](queries/Defender/EmailEvents/mismatch_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Inbound envelope and header domain mismatch • recurrent](queries/Defender/EmailEvents/mismatch_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Inbound envelope and header domain mismatch • unusual-hour](queries/Defender/EmailEvents/mismatch_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Inbound envelope and header domain mismatch • dominant](queries/Defender/EmailEvents/mismatch_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Inbound envelope and header domain mismatch • regularity](queries/Defender/EmailEvents/mismatch_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Inbound envelope and header domain mismatch • hourly-peak](queries/Defender/EmailEvents/mismatch_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Delivered phishing verdict then outbound attachment by recipient • sequence](queries/Defender/EmailEvents/phish-out_sequence.kql) — Ordered pair within 30 minutes
+
+## OfficeActivity
+
+- [Cloud file downloads • fan-out](queries/Sentinel/OfficeActivity/download_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Cloud file downloads • fan-in](queries/Sentinel/OfficeActivity/download_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Cloud file downloads • new-pair](queries/Sentinel/OfficeActivity/download_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Cloud file downloads • surge](queries/Sentinel/OfficeActivity/download_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Cloud file downloads • rare-peer](queries/Sentinel/OfficeActivity/download_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Cloud file downloads • recurrent](queries/Sentinel/OfficeActivity/download_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Cloud file downloads • unusual-hour](queries/Sentinel/OfficeActivity/download_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Cloud file downloads • dominant](queries/Sentinel/OfficeActivity/download_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Cloud file downloads • regularity](queries/Sentinel/OfficeActivity/download_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Cloud file downloads • hourly-peak](queries/Sentinel/OfficeActivity/download_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Anonymous links and invitations • fan-out](queries/Sentinel/OfficeActivity/external_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Anonymous links and invitations • fan-in](queries/Sentinel/OfficeActivity/external_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Anonymous links and invitations • new-pair](queries/Sentinel/OfficeActivity/external_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Anonymous links and invitations • surge](queries/Sentinel/OfficeActivity/external_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Anonymous links and invitations • rare-peer](queries/Sentinel/OfficeActivity/external_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Anonymous links and invitations • recurrent](queries/Sentinel/OfficeActivity/external_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Anonymous links and invitations • unusual-hour](queries/Sentinel/OfficeActivity/external_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Anonymous links and invitations • dominant](queries/Sentinel/OfficeActivity/external_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Anonymous links and invitations • regularity](queries/Sentinel/OfficeActivity/external_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Anonymous links and invitations • hourly-peak](queries/Sentinel/OfficeActivity/external_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Inbox rule modifications • fan-out](queries/Sentinel/OfficeActivity/mail-rule_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Inbox rule modifications • fan-in](queries/Sentinel/OfficeActivity/mail-rule_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Inbox rule modifications • new-pair](queries/Sentinel/OfficeActivity/mail-rule_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Inbox rule modifications • surge](queries/Sentinel/OfficeActivity/mail-rule_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Inbox rule modifications • rare-peer](queries/Sentinel/OfficeActivity/mail-rule_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Inbox rule modifications • recurrent](queries/Sentinel/OfficeActivity/mail-rule_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Inbox rule modifications • unusual-hour](queries/Sentinel/OfficeActivity/mail-rule_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Inbox rule modifications • dominant](queries/Sentinel/OfficeActivity/mail-rule_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Inbox rule modifications • regularity](queries/Sentinel/OfficeActivity/mail-rule_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Inbox rule modifications • hourly-peak](queries/Sentinel/OfficeActivity/mail-rule_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Mailbox deletion activity • fan-out](queries/Sentinel/OfficeActivity/purge_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Mailbox deletion activity • fan-in](queries/Sentinel/OfficeActivity/purge_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Mailbox deletion activity • new-pair](queries/Sentinel/OfficeActivity/purge_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Mailbox deletion activity • surge](queries/Sentinel/OfficeActivity/purge_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Mailbox deletion activity • rare-peer](queries/Sentinel/OfficeActivity/purge_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Mailbox deletion activity • recurrent](queries/Sentinel/OfficeActivity/purge_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Mailbox deletion activity • unusual-hour](queries/Sentinel/OfficeActivity/purge_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Mailbox deletion activity • dominant](queries/Sentinel/OfficeActivity/purge_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Mailbox deletion activity • regularity](queries/Sentinel/OfficeActivity/purge_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Mailbox deletion activity • hourly-peak](queries/Sentinel/OfficeActivity/purge_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Full sync downloads • fan-out](queries/Sentinel/OfficeActivity/sync_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Full sync downloads • fan-in](queries/Sentinel/OfficeActivity/sync_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Full sync downloads • new-pair](queries/Sentinel/OfficeActivity/sync_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Full sync downloads • surge](queries/Sentinel/OfficeActivity/sync_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Full sync downloads • rare-peer](queries/Sentinel/OfficeActivity/sync_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Full sync downloads • recurrent](queries/Sentinel/OfficeActivity/sync_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Full sync downloads • unusual-hour](queries/Sentinel/OfficeActivity/sync_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Full sync downloads • dominant](queries/Sentinel/OfficeActivity/sync_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Full sync downloads • regularity](queries/Sentinel/OfficeActivity/sync_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Full sync downloads • hourly-peak](queries/Sentinel/OfficeActivity/sync_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Anonymous link creation then download of the same object • sequence](queries/Sentinel/OfficeActivity/link-download_sequence.kql) — Ordered pair within 30 minutes
+- [Rule creation then mailbox purge by the same user • sequence](queries/Sentinel/OfficeActivity/rule-purge_sequence.kql) — Ordered pair within 30 minutes
+
+## SecurityEvent
+
+- [Windows logon failures by host • fan-out](queries/Sentinel/SecurityEvent/windows-fail_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Windows logon failures by host • fan-in](queries/Sentinel/SecurityEvent/windows-fail_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Windows logon failures by host • new-pair](queries/Sentinel/SecurityEvent/windows-fail_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Windows logon failures by host • surge](queries/Sentinel/SecurityEvent/windows-fail_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Windows logon failures by host • rare-peer](queries/Sentinel/SecurityEvent/windows-fail_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Windows logon failures by host • recurrent](queries/Sentinel/SecurityEvent/windows-fail_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Windows logon failures by host • unusual-hour](queries/Sentinel/SecurityEvent/windows-fail_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Windows logon failures by host • dominant](queries/Sentinel/SecurityEvent/windows-fail_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Windows logon failures by host • regularity](queries/Sentinel/SecurityEvent/windows-fail_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Windows logon failures by host • hourly-peak](queries/Sentinel/SecurityEvent/windows-fail_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Remote interactive logons • fan-out](queries/Sentinel/SecurityEvent/rdp_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Remote interactive logons • fan-in](queries/Sentinel/SecurityEvent/rdp_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Remote interactive logons • new-pair](queries/Sentinel/SecurityEvent/rdp_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Remote interactive logons • surge](queries/Sentinel/SecurityEvent/rdp_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Remote interactive logons • rare-peer](queries/Sentinel/SecurityEvent/rdp_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Remote interactive logons • recurrent](queries/Sentinel/SecurityEvent/rdp_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Remote interactive logons • unusual-hour](queries/Sentinel/SecurityEvent/rdp_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Remote interactive logons • dominant](queries/Sentinel/SecurityEvent/rdp_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Remote interactive logons • regularity](queries/Sentinel/SecurityEvent/rdp_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Remote interactive logons • hourly-peak](queries/Sentinel/SecurityEvent/rdp_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Password reset attempts • fan-out](queries/Sentinel/SecurityEvent/reset_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Password reset attempts • fan-in](queries/Sentinel/SecurityEvent/reset_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Password reset attempts • new-pair](queries/Sentinel/SecurityEvent/reset_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Password reset attempts • surge](queries/Sentinel/SecurityEvent/reset_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Password reset attempts • rare-peer](queries/Sentinel/SecurityEvent/reset_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Password reset attempts • recurrent](queries/Sentinel/SecurityEvent/reset_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Password reset attempts • unusual-hour](queries/Sentinel/SecurityEvent/reset_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Password reset attempts • dominant](queries/Sentinel/SecurityEvent/reset_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Password reset attempts • regularity](queries/Sentinel/SecurityEvent/reset_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Password reset attempts • hourly-peak](queries/Sentinel/SecurityEvent/reset_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Security group member additions • fan-out](queries/Sentinel/SecurityEvent/membership_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Security group member additions • fan-in](queries/Sentinel/SecurityEvent/membership_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Security group member additions • new-pair](queries/Sentinel/SecurityEvent/membership_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Security group member additions • surge](queries/Sentinel/SecurityEvent/membership_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Security group member additions • rare-peer](queries/Sentinel/SecurityEvent/membership_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Security group member additions • recurrent](queries/Sentinel/SecurityEvent/membership_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Security group member additions • unusual-hour](queries/Sentinel/SecurityEvent/membership_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Security group member additions • dominant](queries/Sentinel/SecurityEvent/membership_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Security group member additions • regularity](queries/Sentinel/SecurityEvent/membership_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Security group member additions • hourly-peak](queries/Sentinel/SecurityEvent/membership_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Explicit credential logon attempts • fan-out](queries/Sentinel/SecurityEvent/explicit_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Explicit credential logon attempts • fan-in](queries/Sentinel/SecurityEvent/explicit_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Explicit credential logon attempts • new-pair](queries/Sentinel/SecurityEvent/explicit_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Explicit credential logon attempts • surge](queries/Sentinel/SecurityEvent/explicit_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Explicit credential logon attempts • rare-peer](queries/Sentinel/SecurityEvent/explicit_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Explicit credential logon attempts • recurrent](queries/Sentinel/SecurityEvent/explicit_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Explicit credential logon attempts • unusual-hour](queries/Sentinel/SecurityEvent/explicit_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Explicit credential logon attempts • dominant](queries/Sentinel/SecurityEvent/explicit_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Explicit credential logon attempts • regularity](queries/Sentinel/SecurityEvent/explicit_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Explicit credential logon attempts • hourly-peak](queries/Sentinel/SecurityEvent/explicit_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Account created then enabled • sequence](queries/Sentinel/SecurityEvent/create-enable_sequence.kql) — Ordered pair within 30 minutes
+- [Password reset attempt then interactive logon • sequence](queries/Sentinel/SecurityEvent/reset-login_sequence.kql) — Ordered pair within 30 minutes
+
+## SigninLogs
+
+- [Failed sign-ins • fan-out](queries/Sentinel/SigninLogs/failed-signins_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Failed sign-ins • fan-in](queries/Sentinel/SigninLogs/failed-signins_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Failed sign-ins • new-pair](queries/Sentinel/SigninLogs/failed-signins_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Failed sign-ins • surge](queries/Sentinel/SigninLogs/failed-signins_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Failed sign-ins • rare-peer](queries/Sentinel/SigninLogs/failed-signins_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Failed sign-ins • recurrent](queries/Sentinel/SigninLogs/failed-signins_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Failed sign-ins • unusual-hour](queries/Sentinel/SigninLogs/failed-signins_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Failed sign-ins • dominant](queries/Sentinel/SigninLogs/failed-signins_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Failed sign-ins • regularity](queries/Sentinel/SigninLogs/failed-signins_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Failed sign-ins • hourly-peak](queries/Sentinel/SigninLogs/failed-signins_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Successful medium or high risk sign-ins • fan-out](queries/Sentinel/SigninLogs/risky-success_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Successful medium or high risk sign-ins • fan-in](queries/Sentinel/SigninLogs/risky-success_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Successful medium or high risk sign-ins • new-pair](queries/Sentinel/SigninLogs/risky-success_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Successful medium or high risk sign-ins • surge](queries/Sentinel/SigninLogs/risky-success_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Successful medium or high risk sign-ins • rare-peer](queries/Sentinel/SigninLogs/risky-success_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Successful medium or high risk sign-ins • recurrent](queries/Sentinel/SigninLogs/risky-success_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Successful medium or high risk sign-ins • unusual-hour](queries/Sentinel/SigninLogs/risky-success_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Successful medium or high risk sign-ins • dominant](queries/Sentinel/SigninLogs/risky-success_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Successful medium or high risk sign-ins • regularity](queries/Sentinel/SigninLogs/risky-success_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Successful medium or high risk sign-ins • hourly-peak](queries/Sentinel/SigninLogs/risky-success_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Successful legacy client authentication • fan-out](queries/Sentinel/SigninLogs/legacy-client_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Successful legacy client authentication • fan-in](queries/Sentinel/SigninLogs/legacy-client_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Successful legacy client authentication • new-pair](queries/Sentinel/SigninLogs/legacy-client_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Successful legacy client authentication • surge](queries/Sentinel/SigninLogs/legacy-client_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Successful legacy client authentication • rare-peer](queries/Sentinel/SigninLogs/legacy-client_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Successful legacy client authentication • recurrent](queries/Sentinel/SigninLogs/legacy-client_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Successful legacy client authentication • unusual-hour](queries/Sentinel/SigninLogs/legacy-client_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Successful legacy client authentication • dominant](queries/Sentinel/SigninLogs/legacy-client_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Successful legacy client authentication • regularity](queries/Sentinel/SigninLogs/legacy-client_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Successful legacy client authentication • hourly-peak](queries/Sentinel/SigninLogs/legacy-client_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Conditional Access failures • fan-out](queries/Sentinel/SigninLogs/ca-denied_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Conditional Access failures • fan-in](queries/Sentinel/SigninLogs/ca-denied_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Conditional Access failures • new-pair](queries/Sentinel/SigninLogs/ca-denied_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Conditional Access failures • surge](queries/Sentinel/SigninLogs/ca-denied_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Conditional Access failures • rare-peer](queries/Sentinel/SigninLogs/ca-denied_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Conditional Access failures • recurrent](queries/Sentinel/SigninLogs/ca-denied_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Conditional Access failures • unusual-hour](queries/Sentinel/SigninLogs/ca-denied_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Conditional Access failures • dominant](queries/Sentinel/SigninLogs/ca-denied_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Conditional Access failures • regularity](queries/Sentinel/SigninLogs/ca-denied_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Conditional Access failures • hourly-peak](queries/Sentinel/SigninLogs/ca-denied_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Successful sign-ins explicitly marked unmanaged • fan-out](queries/Sentinel/SigninLogs/unmanaged_fan-out.kql) — One entity reaches at least five peers in a fixed 30-minute window
+- [Successful sign-ins explicitly marked unmanaged • fan-in](queries/Sentinel/SigninLogs/unmanaged_fan-in.kql) — At least four entities converge on one peer in an hour
+- [Successful sign-ins explicitly marked unmanaged • new-pair](queries/Sentinel/SigninLogs/unmanaged_new-pair.kql) — Repeated new pair for an entity with at least ten prior events
+- [Successful sign-ins explicitly marked unmanaged • surge](queries/Sentinel/SigninLogs/unmanaged_surge.kql) — Daily volume at least triple the prior seven-day average
+- [Successful sign-ins explicitly marked unmanaged • rare-peer](queries/Sentinel/SigninLogs/unmanaged_rare-peer.kql) — Historically single-entity peer now shared by multiple entities
+- [Successful sign-ins explicitly marked unmanaged • recurrent](queries/Sentinel/SigninLogs/unmanaged_recurrent.kql) — Pair active in six or more distinct hourly buckets spanning twelve hours
+- [Successful sign-ins explicitly marked unmanaged • unusual-hour](queries/Sentinel/SigninLogs/unmanaged_unusual-hour.kql) — Activity in a UTC hour absent from an established entity history
+- [Successful sign-ins explicitly marked unmanaged • dominant](queries/Sentinel/SigninLogs/unmanaged_dominant.kql) — One peer accounts for at least 80 percent of a multi-peer entity's volume
+- [Successful sign-ins explicitly marked unmanaged • regularity](queries/Sentinel/SigninLogs/unmanaged_regularity.kql) — Repeated pair with low variation in positive inter-event gaps
+- [Successful sign-ins explicitly marked unmanaged • hourly-peak](queries/Sentinel/SigninLogs/unmanaged_hourly-peak.kql) — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+- [Failed then successful sign-in for the same account • sequence](queries/Sentinel/SigninLogs/fail-success_sequence.kql) — Ordered pair within 30 minutes
+- [Conditional Access denial then risky success • sequence](queries/Sentinel/SigninLogs/blocked-risk_sequence.kql) — Ordered pair within 30 minutes

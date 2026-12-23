@@ -1,0 +1,18 @@
+// PowerShell encoded command markers — Repeated new pair for an entity with at least ten prior events
+// Defender | DeviceProcessEvents
+// Triage: Check the process tree, signature, prevalence and user session. Validate software deployment and administration jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceProcessEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where FileName in~ ("powershell.exe","pwsh.exe") and (ProcessCommandLine contains " -enc" or ProcessCommandLine contains " -e ")
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(InitiatingProcessSHA1)), Detail=tostring(DeviceName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), First=min(Seen), Last=max(Seen), Evidence=take_any(Detail) by Entity, Peer
+| where Hits >= 2
+| join kind=leftanti (Events | where Seen < Cut | distinct Entity, Peer) on Entity, Peer
+| join kind=inner (Events | where Seen < Cut | summarize History=count() by Entity | where History >= 10) on Entity
+| project Entity, Peer, Hits, History, First, Last, Evidence
+| order by Hits desc

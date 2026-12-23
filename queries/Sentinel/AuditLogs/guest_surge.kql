@@ -1,0 +1,16 @@
+// External invitations — Daily volume at least triple the prior seven-day average
+// Sentinel | AuditLogs
+// Triage: Verify approval and initiator type. Inspect every target in the audit record and compare changed properties.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AuditLogs
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where OperationName startswith "Invite external user"
+| project Seen=TimeGenerated, Entity=tolower(tostring(coalesce(tostring(InitiatedBy.user.id),tostring(InitiatedBy.app.servicePrincipalId),tostring(InitiatedBy.app.displayName)))), Peer=tolower(tostring(coalesce(tostring(TargetResources[0].id),tostring(TargetResources[0].displayName)))), Detail=tostring(CorrelationId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Peers=dcountif(Peer,Seen >= Cut) by Entity
+| where Prior >= 14 and Recent >= 10
+| extend Ratio=round(7.0 * Recent / Prior,2)
+| where Ratio >= 3
+| order by Ratio desc

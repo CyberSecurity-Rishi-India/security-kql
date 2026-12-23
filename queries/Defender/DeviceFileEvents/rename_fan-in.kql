@@ -1,0 +1,15 @@
+// File renames across folders — At least four entities converge on one peer in an hour
+// Defender | DeviceFileEvents
+// Triage: Check hash reputation, path and writer process. Account for updates, backups and developer builds.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceFileEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where ActionType == "FileRenamed"
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(FolderPath)), Detail=tostring(InitiatingProcessFileName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Entities=dcount(Entity), Examples=make_set(Entity,10), Events=count() by Peer, Window=bin(Seen,1h)
+| where Entities >= 4
+| order by Entities desc

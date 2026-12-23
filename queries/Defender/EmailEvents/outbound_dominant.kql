@@ -1,0 +1,18 @@
+// Outbound attachments — One peer accounts for at least 80 percent of a multi-peer entity's volume
+// Defender | EmailEvents
+// Triage: Review headers, message trace, final delivery and user clicks. Check simulations and authorized bulk senders.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = EmailEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where EmailDirection =~ "Outbound" and AttachmentCount > 0
+| project Seen=Timestamp, Entity=tolower(tostring(SenderFromAddress)), Peer=tolower(tostring(RecipientEmailAddress)), Detail=tostring(NetworkMessageId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), Last=max(Seen) by Entity, Peer
+| join kind=inner (Events | where Seen >= Cut | summarize Total=count(), Peers=dcount(Peer) by Entity | where Total >= 20 and Peers >= 2) on Entity
+| extend Percent=round(100.0 * Hits / Total,1)
+| where Percent >= 80
+| project Entity, Peer, Hits, Total, Percent, Last
+| order by Hits desc

@@ -1,0 +1,19 @@
+// External invitations — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+// Sentinel | AuditLogs
+// Triage: Verify approval and initiator type. Inspect every target in the audit record and compare changed properties.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AuditLogs
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where OperationName startswith "Invite external user"
+| project Seen=TimeGenerated, Entity=tolower(tostring(coalesce(tostring(InitiatedBy.user.id),tostring(InitiatedBy.app.servicePrincipalId),tostring(InitiatedBy.app.displayName)))), Peer=tolower(tostring(coalesce(tostring(TargetResources[0].id),tostring(TargetResources[0].displayName)))), Detail=tostring(CorrelationId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Hits=count() by Entity, Window=bin(Seen,1h)
+| where Window < Cut
+| summarize Samples=count(), Baseline=avg(Hits), Spread=stdev(Hits) by Entity
+| join kind=inner (Events | where Seen >= Cut | summarize N=count() by Entity, HourBucket=bin(Seen,1h) | summarize Peak=max(N) by Entity) on Entity
+| project Entity, Samples, Baseline, Spread, Peak
+| where Samples >= 12 and Peak >= 5 and Peak > Baseline + 3.0 * Spread
+| extend Excess=round(Peak - Baseline,2)
+| order by Excess desc

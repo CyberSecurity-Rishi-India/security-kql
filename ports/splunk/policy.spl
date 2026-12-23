@@ -1,0 +1,5 @@
+index=hunt_events earliest=-24h@h latest=@h scenario="policy" entity=* peer=*
+| bin _time span=30m
+| stats count AS events dc(peer) AS peers by _time entity
+| where peers >= 5
+| sort 0 - peers

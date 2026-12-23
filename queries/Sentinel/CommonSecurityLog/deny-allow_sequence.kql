@@ -1,0 +1,21 @@
+// Denied then allowed traffic on one address and port tuple — Ordered pair within 30 minutes
+// Sentinel | CommonSecurityLog
+// Triage: Check transport, firewall and NAT mapping.
+let Base = CommonSecurityLog
+| where TimeGenerated between (ago(24h) .. now())
+| where (DeviceAction in~ ("deny","drop") and isnotempty(SourceIP) and isnotempty(DestinationIP) and isnotnull(DestinationPort)) or (DeviceAction in~ ("allow","accept") and isnotempty(SourceIP) and isnotempty(DestinationIP) and isnotnull(DestinationPort))
+| extend Link=tolower(tostring(strcat(SourceIP,"/",DestinationIP,"/",DestinationPort)))
+| where isnotempty(Link) and Link != "-"
+| project Link, Seen=TimeGenerated, IsFirst=(DeviceAction in~ ("deny","drop") and isnotempty(SourceIP) and isnotempty(DestinationIP) and isnotnull(DestinationPort)), IsSecond=(DeviceAction in~ ("allow","accept") and isnotempty(SourceIP) and isnotempty(DestinationIP) and isnotnull(DestinationPort)), Evidence=tostring(DeviceName);
+let Earlier = Base | where IsFirst | project Link, StartAt=Seen, BeforeDetail=Evidence
+| extend Slot=bin(StartAt,30m);
+Base
+| where IsSecond
+| project Link, EndAt=Seen, AfterDetail=Evidence
+| extend Slots=pack_array(bin(EndAt,30m), bin(EndAt,30m)-30m)
+| mv-expand Slot=Slots to typeof(datetime)
+| join kind=inner (Earlier) on Link, Slot
+| where EndAt > StartAt and EndAt <= StartAt + 30m
+| summarize arg_max(StartAt, BeforeDetail) by Link, EndAt, AfterDetail
+| extend Delay=EndAt-StartAt
+| order by EndAt desc

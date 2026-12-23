@@ -1,0 +1,15 @@
+// Phishing verdicts with initial delivery — Pair active in six or more distinct hourly buckets spanning twelve hours
+// Defender | EmailEvents
+// Triage: Review headers, message trace, final delivery and user clicks. Check simulations and authorized bulk senders.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = EmailEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where ThreatTypes has "Phish" and DeliveryAction =~ "Delivered"
+| project Seen=Timestamp, Entity=tolower(tostring(SenderFromAddress)), Peer=tolower(tostring(RecipientEmailAddress)), Detail=tostring(NetworkMessageId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hours=dcount(bin(Seen,1h)), First=min(Seen), Last=max(Seen), Hits=count() by Entity, Peer
+| where Hours >= 6 and Last - First >= 12h
+| order by Hours desc

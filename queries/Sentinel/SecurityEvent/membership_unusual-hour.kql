@@ -1,0 +1,17 @@
+// Security group member additions — Activity in a UTC hour absent from an established entity history
+// Sentinel | SecurityEvent
+// Triage: Check domain controller coverage and approved provisioning jobs. Correlate the subject and logon session with host telemetry.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = SecurityEvent
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where EventID in (4728,4732,4756)
+| project Seen=TimeGenerated, Entity=tolower(tostring(SubjectUserName)), Peer=tolower(tostring(TargetUserName)), Detail=tostring(MemberName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| extend Hour=datetime_part("hour", Seen)
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Sample=make_set_if(Peer,Seen >= Cut,5) by Entity, Hour
+| where Prior == 0 and Recent >= 3
+| join kind=inner (Events | where Seen < Cut | summarize Days=dcount(bin(Seen,1d)) by Entity | where Days >= 4) on Entity
+| project Entity, Hour, Recent, Last, Sample, Days
+| order by Recent desc

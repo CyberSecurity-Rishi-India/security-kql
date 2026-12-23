@@ -1,0 +1,17 @@
+// Directory role assignments — Activity in a UTC hour absent from an established entity history
+// Sentinel | AuditLogs
+// Triage: Verify approval and initiator type. Inspect every target in the audit record and compare changed properties.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AuditLogs
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where OperationName has "role" and OperationName startswith "Add" and Result =~ "success"
+| project Seen=TimeGenerated, Entity=tolower(tostring(coalesce(tostring(InitiatedBy.user.id),tostring(InitiatedBy.app.servicePrincipalId),tostring(InitiatedBy.app.displayName)))), Peer=tolower(tostring(coalesce(tostring(TargetResources[0].id),tostring(TargetResources[0].displayName)))), Detail=tostring(OperationName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| extend Hour=datetime_part("hour", Seen)
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Sample=make_set_if(Peer,Seen >= Cut,5) by Entity, Hour
+| where Prior == 0 and Recent >= 3
+| join kind=inner (Events | where Seen < Cut | summarize Days=dcount(bin(Seen,1d)) by Entity | where Days >= 4) on Entity
+| project Entity, Hour, Recent, Last, Sample, Days
+| order by Recent desc

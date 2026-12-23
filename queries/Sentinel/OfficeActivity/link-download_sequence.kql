@@ -1,0 +1,21 @@
+// Anonymous link creation then download of the same object — Ordered pair within 30 minutes
+// Sentinel | OfficeActivity
+// Triage: Verify sharing context. Download may use a different access path.
+let Base = OfficeActivity
+| where TimeGenerated between (ago(24h) .. now())
+| where (Operation == "AnonymousLinkCreated") or (Operation == "FileDownloaded")
+| extend Link=tolower(tostring(OfficeObjectId))
+| where isnotempty(Link) and Link != "-"
+| project Link, Seen=TimeGenerated, IsFirst=(Operation == "AnonymousLinkCreated"), IsSecond=(Operation == "FileDownloaded"), Evidence=tostring(UserId);
+let Earlier = Base | where IsFirst | project Link, StartAt=Seen, BeforeDetail=Evidence
+| extend Slot=bin(StartAt,30m);
+Base
+| where IsSecond
+| project Link, EndAt=Seen, AfterDetail=Evidence
+| extend Slots=pack_array(bin(EndAt,30m), bin(EndAt,30m)-30m)
+| mv-expand Slot=Slots to typeof(datetime)
+| join kind=inner (Earlier) on Link, Slot
+| where EndAt > StartAt and EndAt <= StartAt + 30m
+| summarize arg_max(StartAt, BeforeDetail) by Link, EndAt, AfterDetail
+| extend Delay=EndAt-StartAt
+| order by EndAt desc

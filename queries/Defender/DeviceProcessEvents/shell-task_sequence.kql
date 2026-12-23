@@ -1,0 +1,21 @@
+// Office shell then task creation on device — Ordered pair within 30 minutes
+// Defender | DeviceProcessEvents
+// Triage: Confirm shared ancestry and logon session.
+let Base = DeviceProcessEvents
+| where Timestamp between (ago(24h) .. now())
+| where (InitiatingProcessFileName in~ ("winword.exe","excel.exe") and FileName in~ ("cmd.exe","powershell.exe")) or (FileName =~ "schtasks.exe" and ProcessCommandLine contains "/create")
+| extend Link=tolower(tostring(DeviceId))
+| where isnotempty(Link) and Link != "-"
+| project Link, Seen=Timestamp, IsFirst=(InitiatingProcessFileName in~ ("winword.exe","excel.exe") and FileName in~ ("cmd.exe","powershell.exe")), IsSecond=(FileName =~ "schtasks.exe" and ProcessCommandLine contains "/create"), Evidence=tostring(ProcessCommandLine);
+let Earlier = Base | where IsFirst | project Link, StartAt=Seen, BeforeDetail=Evidence
+| extend Slot=bin(StartAt,30m);
+Base
+| where IsSecond
+| project Link, EndAt=Seen, AfterDetail=Evidence
+| extend Slots=pack_array(bin(EndAt,30m), bin(EndAt,30m)-30m)
+| mv-expand Slot=Slots to typeof(datetime)
+| join kind=inner (Earlier) on Link, Slot
+| where EndAt > StartAt and EndAt <= StartAt + 30m
+| summarize arg_max(StartAt, BeforeDetail) by Link, EndAt, AfterDetail
+| extend Delay=EndAt-StartAt
+| order by EndAt desc

@@ -1,0 +1,17 @@
+// Outbound attachments — Activity in a UTC hour absent from an established entity history
+// Defender | EmailEvents
+// Triage: Review headers, message trace, final delivery and user clicks. Check simulations and authorized bulk senders.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = EmailEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where EmailDirection =~ "Outbound" and AttachmentCount > 0
+| project Seen=Timestamp, Entity=tolower(tostring(SenderFromAddress)), Peer=tolower(tostring(RecipientEmailAddress)), Detail=tostring(NetworkMessageId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| extend Hour=datetime_part("hour", Seen)
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Sample=make_set_if(Peer,Seen >= Cut,5) by Entity, Hour
+| where Prior == 0 and Recent >= 3
+| join kind=inner (Events | where Seen < Cut | summarize Days=dcount(bin(Seen,1d)) by Entity | where Days >= 4) on Entity
+| project Entity, Hour, Recent, Last, Sample, Days
+| order by Recent desc

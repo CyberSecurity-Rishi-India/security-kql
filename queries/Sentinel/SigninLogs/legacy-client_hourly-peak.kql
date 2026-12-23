@@ -1,0 +1,19 @@
+// Successful legacy client authentication — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+// Sentinel | SigninLogs
+// Triage: Check NAT, corporate proxies and known travel. Confirm authentication details and device compliance.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = SigninLogs
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where ResultType == "0" and ClientAppUsed in~ ("IMAP","POP","SMTP","Authenticated SMTP","Exchange ActiveSync")
+| project Seen=TimeGenerated, Entity=tolower(tostring(UserPrincipalName)), Peer=tolower(tostring(IPAddress)), Detail=tostring(ClientAppUsed)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Hits=count() by Entity, Window=bin(Seen,1h)
+| where Window < Cut
+| summarize Samples=count(), Baseline=avg(Hits), Spread=stdev(Hits) by Entity
+| join kind=inner (Events | where Seen >= Cut | summarize N=count() by Entity, HourBucket=bin(Seen,1h) | summarize Peak=max(N) by Entity) on Entity
+| project Entity, Samples, Baseline, Spread, Peak
+| where Samples >= 12 and Peak >= 5 and Peak > Baseline + 3.0 * Spread
+| extend Excess=round(Peak - Baseline,2)
+| order by Excess desc

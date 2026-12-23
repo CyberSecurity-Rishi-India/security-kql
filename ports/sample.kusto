@@ -1,0 +1,19 @@
+// Expected: 192.0.2.1 only, five distinct peers and six events.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let HuntEvents_CL = datatable(Entity:string, Peer:string)
+[
+"192.0.2.1","a", "192.0.2.1","b", "192.0.2.1","c", "192.0.2.1","d", "192.0.2.1","e", "192.0.2.1","e",
+"192.0.2.2","a", "192.0.2.2","b", "192.0.2.2","c", "192.0.2.2","d"
+]
+| extend TimeGenerated=Finish-15m, Scenario="failed-signins", Detail="rejected";
+let Events = HuntEvents_CL
+| where TimeGenerated >= Cut and TimeGenerated < Finish
+| where Scenario == "failed-signins"
+| project Seen=TimeGenerated, Entity=tolower(tostring(Entity)), Peer=tolower(tostring(Peer)), Detail=tostring(Detail)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Events=count(), Peers=dcount(Peer), Examples=make_set(Peer,10), Evidence=take_any(Detail) by Entity, Window=bin(Seen,30m)
+| where Peers >= 5
+| order by Peers desc

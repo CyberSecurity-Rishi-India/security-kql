@@ -1,0 +1,17 @@
+// Network security rule writes — Historically single-entity peer now shared by multiple entities
+// Sentinel | AzureActivity
+// Triage: Review activity status, caller claims and scope against the change ticket. Count lifecycle events separately if necessary.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AzureActivity
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where OperationNameValue =~ "Microsoft.Network/networkSecurityGroups/securityRules/write"
+| project Seen=TimeGenerated, Entity=tolower(tostring(Caller)), Peer=tolower(tostring(coalesce(_ResourceId,ResourceId))), Detail=tostring(CallerIpAddress)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen < Cut
+| summarize OldEntities=make_set(Entity,2), Prior=count() by Peer
+| where array_length(OldEntities) == 1 and Prior >= 3
+| join kind=inner (Events | where Seen >= Cut | summarize NewEntities=make_set(Entity,20), Last=max(Seen) by Peer) on Peer
+| where array_length(NewEntities) >= 2
+| project Peer, OldEntities, NewEntities, Prior, Last

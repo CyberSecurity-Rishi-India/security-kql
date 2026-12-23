@@ -1,0 +1,18 @@
+// RDP connections to public addresses — Repeated new pair for an entity with at least ten prior events
+// Defender | DeviceNetworkEvents
+// Triage: Pivot to initiating process, certificate and DNS records. Check expected service destinations and proxy coverage.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceNetworkEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where ActionType == "ConnectionSuccess" and RemotePort == 3389 and RemoteIPType =~ "Public"
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(RemoteIP)), Detail=tostring(DeviceName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), First=min(Seen), Last=max(Seen), Evidence=take_any(Detail) by Entity, Peer
+| where Hits >= 2
+| join kind=leftanti (Events | where Seen < Cut | distinct Entity, Peer) on Entity, Peer
+| join kind=inner (Events | where Seen < Cut | summarize History=count() by Entity | where History >= 10) on Entity
+| project Entity, Peer, Hits, History, First, Last, Evidence
+| order by Hits desc

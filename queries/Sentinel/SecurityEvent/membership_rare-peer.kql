@@ -1,0 +1,17 @@
+// Security group member additions — Historically single-entity peer now shared by multiple entities
+// Sentinel | SecurityEvent
+// Triage: Check domain controller coverage and approved provisioning jobs. Correlate the subject and logon session with host telemetry.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = SecurityEvent
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where EventID in (4728,4732,4756)
+| project Seen=TimeGenerated, Entity=tolower(tostring(SubjectUserName)), Peer=tolower(tostring(TargetUserName)), Detail=tostring(MemberName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen < Cut
+| summarize OldEntities=make_set(Entity,2), Prior=count() by Peer
+| where array_length(OldEntities) == 1 and Prior >= 3
+| join kind=inner (Events | where Seen >= Cut | summarize NewEntities=make_set(Entity,20), Last=max(Seen) by Peer) on Peer
+| where array_length(NewEntities) >= 2
+| project Peer, OldEntities, NewEntities, Prior, Last

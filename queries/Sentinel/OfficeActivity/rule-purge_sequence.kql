@@ -1,0 +1,21 @@
+// Rule creation then mailbox purge by the same user — Ordered pair within 30 minutes
+// Sentinel | OfficeActivity
+// Triage: Inspect forwarding targets and deleted messages.
+let Base = OfficeActivity
+| where TimeGenerated between (ago(24h) .. now())
+| where (Operation == "New-InboxRule") or (Operation == "HardDelete")
+| extend Link=tolower(tostring(UserId))
+| where isnotempty(Link) and Link != "-"
+| project Link, Seen=TimeGenerated, IsFirst=(Operation == "New-InboxRule"), IsSecond=(Operation == "HardDelete"), Evidence=tostring(OfficeObjectId);
+let Earlier = Base | where IsFirst | project Link, StartAt=Seen, BeforeDetail=Evidence
+| extend Slot=bin(StartAt,30m);
+Base
+| where IsSecond
+| project Link, EndAt=Seen, AfterDetail=Evidence
+| extend Slots=pack_array(bin(EndAt,30m), bin(EndAt,30m)-30m)
+| mv-expand Slot=Slots to typeof(datetime)
+| join kind=inner (Earlier) on Link, Slot
+| where EndAt > StartAt and EndAt <= StartAt + 30m
+| summarize arg_max(StartAt, BeforeDetail) by Link, EndAt, AfterDetail
+| extend Delay=EndAt-StartAt
+| order by EndAt desc

@@ -1,0 +1,15 @@
+// Script host connections — At least four entities converge on one peer in an hour
+// Defender | DeviceNetworkEvents
+// Triage: Pivot to initiating process, certificate and DNS records. Check expected service destinations and proxy coverage.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceNetworkEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where ActionType == "ConnectionSuccess" and InitiatingProcessFileName in~ ("powershell.exe","wscript.exe","cscript.exe","pwsh.exe")
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(RemoteIP)), Detail=tostring(InitiatingProcessFileName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Entities=dcount(Entity), Examples=make_set(Entity,10), Events=count() by Peer, Window=bin(Seen,1h)
+| where Entities >= 4
+| order by Entities desc

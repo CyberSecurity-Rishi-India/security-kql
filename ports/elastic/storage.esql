@@ -1,0 +1,6 @@
+FROM hunt-events-*
+| WHERE scenario == "storage" AND entity IS NOT NULL AND peer IS NOT NULL
+  AND @timestamp >= DATE_TRUNC(1 hour, NOW()) - 1 day AND @timestamp < DATE_TRUNC(1 hour, NOW())
+| STATS events = COUNT(*), peers = COUNT_DISTINCT(peer) BY entity, window_start = DATE_TRUNC(30 minutes, @timestamp)
+| WHERE peers >= 5
+| SORT peers DESC

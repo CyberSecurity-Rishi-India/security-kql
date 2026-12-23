@@ -1,0 +1,19 @@
+// Office spawning a shell — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+// Defender | DeviceProcessEvents
+// Triage: Check the process tree, signature, prevalence and user session. Validate software deployment and administration jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceProcessEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where InitiatingProcessFileName in~ ("winword.exe","excel.exe","powerpnt.exe","outlook.exe") and FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","wscript.exe")
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(SHA1)), Detail=tostring(DeviceName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Hits=count() by Entity, Window=bin(Seen,1h)
+| where Window < Cut
+| summarize Samples=count(), Baseline=avg(Hits), Spread=stdev(Hits) by Entity
+| join kind=inner (Events | where Seen >= Cut | summarize N=count() by Entity, HourBucket=bin(Seen,1h) | summarize Peak=max(N) by Entity) on Entity
+| project Entity, Samples, Baseline, Spread, Peak
+| where Samples >= 12 and Peak >= 5 and Peak > Baseline + 3.0 * Spread
+| extend Excess=round(Peak - Baseline,2)
+| order by Excess desc

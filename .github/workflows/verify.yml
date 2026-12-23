@@ -1,0 +1,17 @@
+name: Verify query catalog
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 build.py
+          python3 ports/build_ports.py
+          python3 check.py
+          git diff --exit-code
+          test -z "$(git status --porcelain)"

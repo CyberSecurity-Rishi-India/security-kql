@@ -1,0 +1,17 @@
+// Inbox rule modifications — Activity in a UTC hour absent from an established entity history
+// Sentinel | OfficeActivity
+// Triage: Confirm application identity, site sensitivity and audit coverage. Compare with sanctioned migrations or retention jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = OfficeActivity
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where Operation in ("New-InboxRule","Set-InboxRule","UpdateInboxRules")
+| project Seen=TimeGenerated, Entity=tolower(tostring(UserId)), Peer=tolower(tostring(OfficeObjectId)), Detail=tostring(ClientIP)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| extend Hour=datetime_part("hour", Seen)
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Sample=make_set_if(Peer,Seen >= Cut,5) by Entity, Hour
+| where Prior == 0 and Recent >= 3
+| join kind=inner (Events | where Seen < Cut | summarize Days=dcount(bin(Seen,1d)) by Entity | where Days >= 4) on Entity
+| project Entity, Hour, Recent, Last, Sample, Days
+| order by Recent desc

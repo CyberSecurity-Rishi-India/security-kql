@@ -1,0 +1,15 @@
+// Execution from a Windows temporary directory — At least four entities converge on one peer in an hour
+// Defender | DeviceProcessEvents
+// Triage: Check the process tree, signature, prevalence and user session. Validate software deployment and administration jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceProcessEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where FolderPath contains @"\Temp\"
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(SHA1)), Detail=tostring(DeviceName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Entities=dcount(Entity), Examples=make_set(Entity,10), Events=count() by Peer, Window=bin(Seen,1h)
+| where Entities >= 4
+| order by Entities desc

@@ -1,0 +1,18 @@
+// Successful medium or high risk sign-ins — Repeated new pair for an entity with at least ten prior events
+// Sentinel | SigninLogs
+// Triage: Check NAT, corporate proxies and known travel. Confirm authentication details and device compliance.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = SigninLogs
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where ResultType == "0" and RiskLevelDuringSignIn in~ ("medium","high")
+| project Seen=TimeGenerated, Entity=tolower(tostring(UserPrincipalName)), Peer=tolower(tostring(IPAddress)), Detail=tostring(AppDisplayName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), First=min(Seen), Last=max(Seen), Evidence=take_any(Detail) by Entity, Peer
+| where Hits >= 2
+| join kind=leftanti (Events | where Seen < Cut | distinct Entity, Peer) on Entity, Peer
+| join kind=inner (Events | where Seen < Cut | summarize History=count() by Entity | where History >= 10) on Entity
+| project Entity, Peer, Hits, History, First, Last, Evidence
+| order by Hits desc

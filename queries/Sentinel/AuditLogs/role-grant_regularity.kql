@@ -1,0 +1,21 @@
+// Directory role assignments — Repeated pair with low variation in positive inter-event gaps
+// Sentinel | AuditLogs
+// Triage: Verify approval and initiator type. Inspect every target in the audit record and compare changed properties.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AuditLogs
+| where TimeGenerated >= Cut and TimeGenerated < Finish
+| where OperationName has "role" and OperationName startswith "Add" and Result =~ "success"
+| project Seen=TimeGenerated, Entity=tolower(tostring(coalesce(tostring(InitiatedBy.user.id),tostring(InitiatedBy.app.servicePrincipalId),tostring(InitiatedBy.app.displayName)))), Peer=tolower(tostring(coalesce(tostring(TargetResources[0].id),tostring(TargetResources[0].displayName)))), Detail=tostring(OperationName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| distinct Entity, Peer, Seen
+| sort by Entity asc, Peer asc, Seen asc
+| extend Gap=iff(Entity == prev(Entity) and Peer == prev(Peer),datetime_diff("second",Seen,prev(Seen)),long(null))
+| where Gap > 0
+| summarize Gaps=count(), MeanSeconds=avg(Gap), Deviation=stdev(Gap), Last=max(Seen) by Entity, Peer
+| where Gaps >= 6 and MeanSeconds between (30 .. 3600)
+| extend CV=round(Deviation / MeanSeconds,3)
+| where CV <= 0.15
+| order by CV asc

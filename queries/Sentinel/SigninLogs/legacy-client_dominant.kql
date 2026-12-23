@@ -1,0 +1,18 @@
+// Successful legacy client authentication — One peer accounts for at least 80 percent of a multi-peer entity's volume
+// Sentinel | SigninLogs
+// Triage: Check NAT, corporate proxies and known travel. Confirm authentication details and device compliance.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = SigninLogs
+| where TimeGenerated >= Cut and TimeGenerated < Finish
+| where ResultType == "0" and ClientAppUsed in~ ("IMAP","POP","SMTP","Authenticated SMTP","Exchange ActiveSync")
+| project Seen=TimeGenerated, Entity=tolower(tostring(UserPrincipalName)), Peer=tolower(tostring(IPAddress)), Detail=tostring(ClientAppUsed)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), Last=max(Seen) by Entity, Peer
+| join kind=inner (Events | where Seen >= Cut | summarize Total=count(), Peers=dcount(Peer) by Entity | where Total >= 20 and Peers >= 2) on Entity
+| extend Percent=round(100.0 * Hits / Total,1)
+| where Percent >= 80
+| project Entity, Peer, Hits, Total, Percent, Last
+| order by Hits desc

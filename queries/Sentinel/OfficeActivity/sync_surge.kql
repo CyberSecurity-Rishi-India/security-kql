@@ -1,0 +1,16 @@
+// Full sync downloads — Daily volume at least triple the prior seven-day average
+// Sentinel | OfficeActivity
+// Triage: Confirm application identity, site sensitivity and audit coverage. Compare with sanctioned migrations or retention jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = OfficeActivity
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where Operation == "FileSyncDownloadedFull"
+| project Seen=TimeGenerated, Entity=tolower(tostring(UserId)), Peer=tolower(tostring(OfficeObjectId)), Detail=tostring(ClientIP)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Peers=dcountif(Peer,Seen >= Cut) by Entity
+| where Prior >= 14 and Recent >= 10
+| extend Ratio=round(7.0 * Recent / Prior,2)
+| where Ratio >= 3
+| order by Ratio desc

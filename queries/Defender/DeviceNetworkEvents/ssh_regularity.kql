@@ -1,0 +1,21 @@
+// SSH port connections — Repeated pair with low variation in positive inter-event gaps
+// Defender | DeviceNetworkEvents
+// Triage: Pivot to initiating process, certificate and DNS records. Check expected service destinations and proxy coverage.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceNetworkEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where ActionType == "ConnectionSuccess" and RemotePort == 22
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(RemoteIP)), Detail=tostring(InitiatingProcessFileName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| distinct Entity, Peer, Seen
+| sort by Entity asc, Peer asc, Seen asc
+| extend Gap=iff(Entity == prev(Entity) and Peer == prev(Peer),datetime_diff("second",Seen,prev(Seen)),long(null))
+| where Gap > 0
+| summarize Gaps=count(), MeanSeconds=avg(Gap), Deviation=stdev(Gap), Last=max(Seen) by Entity, Peer
+| where Gaps >= 6 and MeanSeconds between (30 .. 3600)
+| extend CV=round(Deviation / MeanSeconds,3)
+| where CV <= 0.15
+| order by CV asc

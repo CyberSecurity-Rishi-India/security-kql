@@ -1,0 +1,15 @@
+// Phishing verdicts with initial delivery — At least four entities converge on one peer in an hour
+// Defender | EmailEvents
+// Triage: Review headers, message trace, final delivery and user clicks. Check simulations and authorized bulk senders.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = EmailEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where ThreatTypes has "Phish" and DeliveryAction =~ "Delivered"
+| project Seen=Timestamp, Entity=tolower(tostring(SenderFromAddress)), Peer=tolower(tostring(RecipientEmailAddress)), Detail=tostring(NetworkMessageId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Entities=dcount(Entity), Examples=make_set(Entity,10), Events=count() by Peer, Window=bin(Seen,1h)
+| where Entities >= 4
+| order by Entities desc

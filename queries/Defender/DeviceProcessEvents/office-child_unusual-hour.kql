@@ -1,0 +1,17 @@
+// Office spawning a shell — Activity in a UTC hour absent from an established entity history
+// Defender | DeviceProcessEvents
+// Triage: Check the process tree, signature, prevalence and user session. Validate software deployment and administration jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceProcessEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where InitiatingProcessFileName in~ ("winword.exe","excel.exe","powerpnt.exe","outlook.exe") and FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","wscript.exe")
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(SHA1)), Detail=tostring(DeviceName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| extend Hour=datetime_part("hour", Seen)
+| summarize Prior=countif(Seen < Cut), Recent=countif(Seen >= Cut), Last=max(Seen), Sample=make_set_if(Peer,Seen >= Cut,5) by Entity, Hour
+| where Prior == 0 and Recent >= 3
+| join kind=inner (Events | where Seen < Cut | summarize Days=dcount(bin(Seen,1d)) by Entity | where Days >= 4) on Entity
+| project Entity, Hour, Recent, Last, Sample, Days
+| order by Recent desc

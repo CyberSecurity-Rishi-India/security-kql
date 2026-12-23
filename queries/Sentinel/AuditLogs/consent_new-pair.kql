@@ -1,0 +1,18 @@
+// Application consent grants — Repeated new pair for an entity with at least ten prior events
+// Sentinel | AuditLogs
+// Triage: Verify approval and initiator type. Inspect every target in the audit record and compare changed properties.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AuditLogs
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where OperationName =~ "Consent to application" and Result =~ "success"
+| project Seen=TimeGenerated, Entity=tolower(tostring(coalesce(tostring(InitiatedBy.user.id),tostring(InitiatedBy.app.servicePrincipalId),tostring(InitiatedBy.app.displayName)))), Peer=tolower(tostring(coalesce(tostring(TargetResources[0].id),tostring(TargetResources[0].displayName)))), Detail=tostring(CorrelationId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), First=min(Seen), Last=max(Seen), Evidence=take_any(Detail) by Entity, Peer
+| where Hits >= 2
+| join kind=leftanti (Events | where Seen < Cut | distinct Entity, Peer) on Entity, Peer
+| join kind=inner (Events | where Seen < Cut | summarize History=count() by Entity | where History >= 10) on Entity
+| project Entity, Peer, Hits, History, First, Last, Evidence
+| order by Hits desc

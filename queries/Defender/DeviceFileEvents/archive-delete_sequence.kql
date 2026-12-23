@@ -1,0 +1,21 @@
+// Archive creation then document deletion on device — Ordered pair within 30 minutes
+// Defender | DeviceFileEvents
+// Triage: Verify contents and writer process. Device proximity alone is weak.
+let Base = DeviceFileEvents
+| where Timestamp between (ago(24h) .. now())
+| where (ActionType == "FileCreated" and FileName endswith ".zip") or (ActionType == "FileDeleted" and FileName endswith ".docx")
+| extend Link=tolower(tostring(DeviceId))
+| where isnotempty(Link) and Link != "-"
+| project Link, Seen=Timestamp, IsFirst=(ActionType == "FileCreated" and FileName endswith ".zip"), IsSecond=(ActionType == "FileDeleted" and FileName endswith ".docx"), Evidence=tostring(FileName);
+let Earlier = Base | where IsFirst | project Link, StartAt=Seen, BeforeDetail=Evidence
+| extend Slot=bin(StartAt,30m);
+Base
+| where IsSecond
+| project Link, EndAt=Seen, AfterDetail=Evidence
+| extend Slots=pack_array(bin(EndAt,30m), bin(EndAt,30m)-30m)
+| mv-expand Slot=Slots to typeof(datetime)
+| join kind=inner (Earlier) on Link, Slot
+| where EndAt > StartAt and EndAt <= StartAt + 30m
+| summarize arg_max(StartAt, BeforeDetail) by Link, EndAt, AfterDetail
+| extend Delay=EndAt-StartAt
+| order by EndAt desc

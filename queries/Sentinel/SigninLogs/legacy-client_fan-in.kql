@@ -1,0 +1,15 @@
+// Successful legacy client authentication — At least four entities converge on one peer in an hour
+// Sentinel | SigninLogs
+// Triage: Check NAT, corporate proxies and known travel. Confirm authentication details and device compliance.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = SigninLogs
+| where TimeGenerated >= Cut and TimeGenerated < Finish
+| where ResultType == "0" and ClientAppUsed in~ ("IMAP","POP","SMTP","Authenticated SMTP","Exchange ActiveSync")
+| project Seen=TimeGenerated, Entity=tolower(tostring(UserPrincipalName)), Peer=tolower(tostring(IPAddress)), Detail=tostring(ClientAppUsed)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Entities=dcount(Entity), Examples=make_set(Entity,10), Events=count() by Peer, Window=bin(Seen,1h)
+| where Entities >= 4
+| order by Entities desc

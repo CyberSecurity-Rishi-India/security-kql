@@ -1,0 +1,18 @@
+// Azure role assignment writes — Repeated new pair for an entity with at least ten prior events
+// Sentinel | AzureActivity
+// Triage: Review activity status, caller claims and scope against the change ticket. Count lifecycle events separately if necessary.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AzureActivity
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where OperationNameValue =~ "Microsoft.Authorization/roleAssignments/write"
+| project Seen=TimeGenerated, Entity=tolower(tostring(Caller)), Peer=tolower(tostring(coalesce(_ResourceId,ResourceId))), Detail=tostring(ActivityStatusValue)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Hits=count(), First=min(Seen), Last=max(Seen), Evidence=take_any(Detail) by Entity, Peer
+| where Hits >= 2
+| join kind=leftanti (Events | where Seen < Cut | distinct Entity, Peer) on Entity, Peer
+| join kind=inner (Events | where Seen < Cut | summarize History=count() by Entity | where History >= 10) on Entity
+| project Entity, Peer, Hits, History, First, Last, Evidence
+| order by Hits desc

@@ -1,0 +1,15 @@
+// Permitted DNS or DNS over TLS traffic — At least four entities converge on one peer in an hour
+// Sentinel | CommonSecurityLog
+// Triage: Confirm vendor action mapping and direction. Exclude approved scanners and check address translation.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = CommonSecurityLog
+| where TimeGenerated >= Cut and TimeGenerated < Finish
+| where DeviceAction in~ ("allow","accept","allowed","permit") and DestinationPort in (53,853)
+| project Seen=TimeGenerated, Entity=tolower(tostring(SourceIP)), Peer=tolower(tostring(DestinationIP)), Detail=tostring(DestinationPort)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Entities=dcount(Entity), Examples=make_set(Entity,10), Events=count() by Peer, Window=bin(Seen,1h)
+| where Entities >= 4
+| order by Entities desc

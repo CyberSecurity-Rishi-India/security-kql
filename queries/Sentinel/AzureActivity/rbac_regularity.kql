@@ -1,0 +1,21 @@
+// Azure role assignment writes — Repeated pair with low variation in positive inter-event gaps
+// Sentinel | AzureActivity
+// Triage: Review activity status, caller claims and scope against the change ticket. Count lifecycle events separately if necessary.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AzureActivity
+| where TimeGenerated >= Cut and TimeGenerated < Finish
+| where OperationNameValue =~ "Microsoft.Authorization/roleAssignments/write"
+| project Seen=TimeGenerated, Entity=tolower(tostring(Caller)), Peer=tolower(tostring(coalesce(_ResourceId,ResourceId))), Detail=tostring(ActivityStatusValue)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| distinct Entity, Peer, Seen
+| sort by Entity asc, Peer asc, Seen asc
+| extend Gap=iff(Entity == prev(Entity) and Peer == prev(Peer),datetime_diff("second",Seen,prev(Seen)),long(null))
+| where Gap > 0
+| summarize Gaps=count(), MeanSeconds=avg(Gap), Deviation=stdev(Gap), Last=max(Seen) by Entity, Peer
+| where Gaps >= 6 and MeanSeconds between (30 .. 3600)
+| extend CV=round(Deviation / MeanSeconds,3)
+| where CV <= 0.15
+| order by CV asc

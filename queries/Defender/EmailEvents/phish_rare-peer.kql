@@ -1,0 +1,17 @@
+// Phishing verdicts with initial delivery — Historically single-entity peer now shared by multiple entities
+// Defender | EmailEvents
+// Triage: Review headers, message trace, final delivery and user clicks. Check simulations and authorized bulk senders.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = EmailEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where ThreatTypes has "Phish" and DeliveryAction =~ "Delivered"
+| project Seen=Timestamp, Entity=tolower(tostring(SenderFromAddress)), Peer=tolower(tostring(RecipientEmailAddress)), Detail=tostring(NetworkMessageId)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen < Cut
+| summarize OldEntities=make_set(Entity,2), Prior=count() by Peer
+| where array_length(OldEntities) == 1 and Prior >= 3
+| join kind=inner (Events | where Seen >= Cut | summarize NewEntities=make_set(Entity,20), Last=max(Seen) by Peer) on Peer
+| where array_length(NewEntities) >= 2
+| project Peer, OldEntities, NewEntities, Prior, Last

@@ -1,0 +1,15 @@
+// Mailbox deletion activity — One entity reaches at least five peers in a fixed 30-minute window
+// Sentinel | OfficeActivity
+// Triage: Confirm application identity, site sensitivity and audit coverage. Compare with sanctioned migrations or retention jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = OfficeActivity
+| where TimeGenerated >= Cut and TimeGenerated < Finish
+| where Operation in ("HardDelete","SoftDelete")
+| project Seen=TimeGenerated, Entity=tolower(tostring(UserId)), Peer=tolower(tostring(MailboxOwnerUPN)), Detail=tostring(Operation)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Events=count(), Peers=dcount(Peer), Examples=make_set(Peer,10), Evidence=take_any(Detail) by Entity, Window=bin(Seen,30m)
+| where Peers >= 5
+| order by Peers desc

@@ -1,0 +1,19 @@
+// Public alternate web ports — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+// Defender | DeviceNetworkEvents
+// Triage: Pivot to initiating process, certificate and DNS records. Check expected service destinations and proxy coverage.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceNetworkEvents
+| where Timestamp >= Cut - 7d and Timestamp < Finish
+| where ActionType == "ConnectionSuccess" and RemotePort in (8000,8080,8443,8888) and RemoteIPType =~ "Public"
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(RemoteIP)), Detail=tostring(InitiatingProcessFileName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Hits=count() by Entity, Window=bin(Seen,1h)
+| where Window < Cut
+| summarize Samples=count(), Baseline=avg(Hits), Spread=stdev(Hits) by Entity
+| join kind=inner (Events | where Seen >= Cut | summarize N=count() by Entity, HourBucket=bin(Seen,1h) | summarize Peak=max(N) by Entity) on Entity
+| project Entity, Samples, Baseline, Spread, Peak
+| where Samples >= 12 and Peak >= 5 and Peak > Baseline + 3.0 * Spread
+| extend Excess=round(Peak - Baseline,2)
+| order by Excess desc

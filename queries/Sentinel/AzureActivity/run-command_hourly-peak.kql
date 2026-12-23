@@ -1,0 +1,19 @@
+// VM run command requests — Recent hourly count exceeds the prior active-hour mean by three standard deviations
+// Sentinel | AzureActivity
+// Triage: Review activity status, caller claims and scope against the change ticket. Count lifecycle events separately if necessary.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = AzureActivity
+| where TimeGenerated >= Cut - 7d and TimeGenerated < Finish
+| where OperationNameValue =~ "Microsoft.Compute/virtualMachines/runCommand/action"
+| project Seen=TimeGenerated, Entity=tolower(tostring(Caller)), Peer=tolower(tostring(coalesce(_ResourceId,ResourceId))), Detail=tostring(CallerIpAddress)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| summarize Hits=count() by Entity, Window=bin(Seen,1h)
+| where Window < Cut
+| summarize Samples=count(), Baseline=avg(Hits), Spread=stdev(Hits) by Entity
+| join kind=inner (Events | where Seen >= Cut | summarize N=count() by Entity, HourBucket=bin(Seen,1h) | summarize Peak=max(N) by Entity) on Entity
+| project Entity, Samples, Baseline, Spread, Peak
+| where Samples >= 12 and Peak >= 5 and Peak > Baseline + 3.0 * Spread
+| extend Excess=round(Peak - Baseline,2)
+| order by Excess desc

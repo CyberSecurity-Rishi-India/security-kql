@@ -1,0 +1,15 @@
+// Document deletions — One entity reaches at least five peers in a fixed 30-minute window
+// Defender | DeviceFileEvents
+// Triage: Check hash reputation, path and writer process. Account for updates, backups and developer builds.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceFileEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where ActionType == "FileDeleted" and (FileName endswith ".docx" or FileName endswith ".xlsx" or FileName endswith ".pdf")
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(FileName)), Detail=tostring(InitiatingProcessFileName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Events=count(), Peers=dcount(Peer), Examples=make_set(Peer,10), Evidence=take_any(Detail) by Entity, Window=bin(Seen,30m)
+| where Peers >= 5
+| order by Peers desc

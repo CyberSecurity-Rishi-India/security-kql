@@ -1,0 +1,15 @@
+// Execution from a Windows temporary directory — One entity reaches at least five peers in a fixed 30-minute window
+// Defender | DeviceProcessEvents
+// Triage: Check the process tree, signature, prevalence and user session. Validate software deployment and administration jobs.
+let Finish = bin(now(),1h);
+let Cut = Finish - 1d;
+let Events = DeviceProcessEvents
+| where Timestamp >= Cut and Timestamp < Finish
+| where FolderPath contains @"\Temp\"
+| project Seen=Timestamp, Entity=tolower(tostring(DeviceId)), Peer=tolower(tostring(SHA1)), Detail=tostring(DeviceName)
+| where isnotempty(Entity) and isnotempty(Peer) and Entity != "-" and Peer != "-";
+Events
+| where Seen >= Cut
+| summarize Events=count(), Peers=dcount(Peer), Examples=make_set(Peer,10), Evidence=take_any(Detail) by Entity, Window=bin(Seen,30m)
+| where Peers >= 5
+| order by Peers desc
